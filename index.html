@@ -762,6 +762,125 @@ button,input,select,textarea{font-family:inherit}
   #content{max-width:1320px}
 }
 
+/* ======================================================================
+   v3.69 · DEPOT-COCKPIT (Erscheinungsbild „Cockpit")
+   Uebernommen aus der neugestalteten RG-4.0-Variante: heller Verlaufsgrund,
+   weisse Karten mit weichem Schatten statt Rahmen, grosse Radien,
+   Verlaufs-Hero fuer „Heute", schwarze Pillen-Knoepfe und eine schwebende
+   Pillen-Navigation. Rein optisch — Daten und Rechnungen bleiben unveraendert.
+   Kontraste: Text #0b0b12 / #4b5060 / #5f6475 auf Weiss ≥ 5,8:1 (WCAG AA).
+   ====================================================================== */
+html body.theme-light.theme-cockpit,html body.ui-clean.theme-light.theme-cockpit{
+  --bg0:#f1f2f6;--bg1:#ffffff;--bg2:#f4f5f8;--b:#e7e8ee;
+  --t:#0b0b12;--t2:#4b5060;--t3:#5f6475;
+  --cyan:#1d4ed8;--green:#0a7a4d;--red:#c81e1e;--yellow:#9a6a00;--orange:#9a6a00;
+  --green-text:#0a7a4d;--warn-text:#9a6a00;
+  --gold:#1d4ed8;--gold-ink:#ffffff;--accent-bg:#e3ebfd;
+  --green-bg:#e6f6ee;--green-bd:#b4e0c9;--red-bg:#fdecec;--red-bd:#f3c2c2;
+  --rr:24px;--card-bg:#ffffff;--glass-filter:none;
+  --sh-1:0 10px 30px rgba(16,20,50,.07),0 2px 8px rgba(16,20,50,.05);
+  --sh-2:0 16px 40px rgba(16,20,50,.12),0 2px 8px rgba(16,20,50,.06);
+  --ck-grad:linear-gradient(128deg,#081638 0%,#14337a 34%,#2563eb 68%,#7c3aed 100%);
+  --line:#e7e8ee;--dv-bar:#9aa0b0}
+html:has(body.theme-light.theme-cockpit){background:#f1f2f6}
+body.theme-cockpit{background:linear-gradient(180deg,#f1f2f6 0%,#e9ebf1 100%) fixed;color:var(--t)}
+
+/* Titel */
+body.theme-cockpit .stitle{font-weight:800!important;font-size:32px!important;letter-spacing:-.025em!important;line-height:1.05!important}
+body.theme-cockpit .ctitle{font-size:17px!important;font-weight:800!important;letter-spacing:-.01em!important;color:var(--t)!important}
+
+/* Karten: Schatten statt Rahmen, grosse Radien */
+body.theme-cockpit .card,body.theme-cockpit .card-c,body.theme-cockpit .card-y,body.theme-cockpit .cs,
+body.theme-cockpit .cz-kpi,body.theme-cockpit .acc,body.theme-cockpit .zc-k{
+  background:#fff!important;border:none!important;border-radius:28px!important;box-shadow:var(--sh-1)!important;backdrop-filter:none!important}
+body.theme-cockpit .card-y{box-shadow:inset 4px 0 0 #9a6a00,var(--sh-1)!important}
+body.theme-cockpit .acc.open{box-shadow:inset 0 0 0 2px #0b0b12,var(--sh-1)!important}
+body.theme-cockpit .acc-b{border-top:1px solid var(--b)!important}
+body.theme-cockpit .acc-ch{color:var(--t3)!important}
+body.theme-cockpit .kz-tile,body.theme-cockpit .mob,body.theme-cockpit .order-card,body.theme-cockpit .merker-tile,
+body.theme-cockpit .spar-etf,body.theme-cockpit .spar-tile,body.theme-cockpit .pf-row,body.theme-cockpit .st-erg div{
+  background:#f7f8fa!important;border:none!important;border-radius:20px!important;box-shadow:none!important}
+body.theme-cockpit .pf-row.sel,body.theme-cockpit .pf-row:active{box-shadow:inset 0 0 0 2px #0b0b12!important}
+body.theme-cockpit .mob.hi{background:#e3ebfd!important}
+body.theme-cockpit .mob.hi .moa{color:var(--cyan)!important}
+body.theme-cockpit .kz-val{color:var(--t)!important;font-weight:800}
+
+/* Hero: „Heute" als Verlaufskarte */
+body.theme-cockpit .zc-top .zc-k:first-child{background:var(--ck-grad)!important;color:#fff;overflow:hidden;
+  box-shadow:0 22px 44px rgba(20,40,120,.28)!important;border-radius:32px!important}
+body.theme-cockpit .zc-top .zc-k:first-child::after{content:"";position:absolute;right:-70px;top:-90px;width:260px;height:260px;
+  border-radius:50%;background:rgba(255,255,255,.10);pointer-events:none}
+body.theme-cockpit .zc-top .zc-k:first-child>*{position:relative;z-index:1}
+body.theme-cockpit .zc-top .zc-k:first-child h2{color:rgba(255,255,255,.85)}
+body.theme-cockpit .zc-top .zc-k:first-child .gross{color:#fff;font-weight:800}
+body.theme-cockpit .zc-top .zc-k:first-child .unter{color:rgba(255,255,255,.82)}
+body.theme-cockpit .zc-top .zc-k:first-child .zc-plus{color:#bbf7d0}
+body.theme-cockpit .zc-top .zc-k:first-child .zc-minus{color:#fecaca}
+body.theme-cockpit .zc-top .zc-k:first-child .zeile{color:rgba(255,255,255,.85);border-top-color:rgba(255,255,255,.22)}
+body.theme-cockpit .zc-top .zc-k:first-child .zeile b{color:#fff}
+body.theme-cockpit .zc-top .zc-k:first-child .zc-spark path[stroke]{stroke:#fff!important}
+body.theme-cockpit .zc-top .zc-k:first-child .zc-spark path:not([stroke]){fill:#fff!important;opacity:.12}
+body.theme-cockpit .zc-top .zc-k:first-child .zc-tip{color:var(--t)}
+/* Naechste Aktion: schwarzer Rahmen wie in der Vorlage */
+body.theme-cockpit .zc-top .zc-aktion{box-shadow:inset 0 0 0 2px #0b0b12,var(--sh-1)!important}
+body.theme-cockpit .zc-ring .fg{stroke:#2563eb}
+body.theme-cockpit .zc-fort{height:10px;border-radius:999px;background:#eef0f5}
+body.theme-cockpit .zc-fort i{border-radius:999px;background:linear-gradient(90deg,#2563eb,#7c3aed)}
+body.theme-cockpit .zc-luecke{background:#f7f8fa;border-radius:16px}
+
+/* Knoepfe: Pillen, Primaer schwarz */
+body.theme-cockpit .btn,body.theme-cockpit .hb-btn{border-radius:999px!important;font-weight:700}
+body.theme-cockpit .btn-g,body.theme-cockpit .hb-btn.primaer,body.theme-cockpit .yp-btn{
+  background:#0b0b12!important;border-color:#0b0b12!important;color:#fff!important}
+body.theme-cockpit .btn-c,body.theme-cockpit .hb-btn{background:#eef0f5!important;border-color:transparent!important;color:var(--t)!important}
+body.theme-cockpit .btn-gh,body.theme-cockpit .hb-btn.leise{background:#fff!important;border-color:var(--b)!important;color:var(--t2)!important}
+body.theme-cockpit .back-btn{background:#eef0f5!important;border:none!important;color:var(--t)!important;border-radius:999px!important}
+body.theme-cockpit .ui-schalter{background:#eef0f5!important;border:none!important;border-radius:999px!important;padding:4px}
+body.theme-cockpit .ui-schalter button{border-radius:999px!important;font-weight:700}
+body.theme-cockpit .ui-schalter button.on{background:#0b0b12!important;color:#fff!important}
+body.theme-cockpit .pill,body.theme-cockpit .yr-tab{border-radius:999px!important;background:#eef0f5!important;border-color:transparent!important;color:var(--t2)!important}
+body.theme-cockpit .pill.on,body.theme-cockpit .yr-tab.on{background:#0b0b12!important;color:#fff!important;border-color:#0b0b12!important}
+body.theme-cockpit .tog.on{background:#1d4ed8}
+
+/* Eingaben */
+body.theme-cockpit .edf,body.theme-cockpit .field input,body.theme-cockpit .field select,body.theme-cockpit textarea,
+body.theme-cockpit .merker-inp,body.theme-cockpit .spar-rate-row,body.theme-cockpit .set-suche{
+  background:#fbfbfc!important;border:1.5px solid var(--b)!important;border-radius:16px!important;color:var(--t)!important;box-shadow:none!important}
+body.theme-cockpit .set-suche:focus,body.theme-cockpit .field input:focus{border-color:#1d4ed8!important;background:#fff!important}
+
+/* Tabellen, Modal, Toast */
+body.theme-cockpit .tbl th{background:#f7f8fa;color:var(--t3)!important}
+body.theme-cockpit .modal-box{border:none!important;border-radius:28px 28px 0 0!important;box-shadow:0 -16px 40px rgba(16,20,50,.18)!important}
+body.theme-cockpit #modal{background:rgba(11,11,18,.42)!important}
+body.theme-cockpit #toast{background:#0b0b12;color:#fff;border-color:#0b0b12;border-radius:999px}
+body.theme-cockpit #cs-fab{background:rgba(255,255,255,.92);border-color:var(--b);color:var(--t);box-shadow:var(--sh-1)}
+body.theme-cockpit .cs-btn-primary,body.theme-cockpit .cs-tab.on{background:#0b0b12;color:#fff}
+body.theme-cockpit :focus-visible{outline:3px solid rgba(37,99,235,.5)}
+
+/* Navigation iPhone/iPad: schwebende Pillenleiste */
+@media (max-width:1023px){
+  html body.theme-cockpit{--tab:86px}
+  body.theme-cockpit #tabbar{left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));height:62px!important;
+    padding:6px!important;gap:4px;border-radius:999px;border:1px solid var(--b)!important;
+    background:rgba(255,255,255,.92)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 16px 40px rgba(16,20,50,.18)}
+  body.theme-cockpit .tb{border-radius:999px;color:#3c4152!important;font-size:10.5px;font-weight:700;text-shadow:none!important;min-width:0}
+  body.theme-cockpit .tb .ic{font-size:17px}
+  body.theme-cockpit .tb.on{background:#0b0b12;color:#fff!important}
+}
+@media (min-width:768px) and (max-width:1023px){
+  body.theme-cockpit #tabbar{left:50%;right:auto;transform:translateX(-50%);width:min(620px,calc(100vw - 20px))}
+}
+/* Mac: Seitenleiste bleibt, im Cockpit-Stil */
+@media (min-width:1024px){
+  body.theme-cockpit #tabbar{background:rgba(255,255,255,.86)!important;border-right:1px solid var(--b)!important;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  body.theme-cockpit #tabbar::after{border-color:#0b0b12;color:#0b0b12}
+  body.theme-cockpit .tb{border-radius:999px;color:var(--t2)}
+  body.theme-cockpit .tb.on,body.theme-cockpit.zc .tb.on{background:#0b0b12;color:#fff!important;box-shadow:none}
+  body.theme-cockpit .zc-top .zc-k{padding:22px}
+}
+
 /* ===================== DRUCK (Steueruebersicht als PDF) ===================== */
 @media print{
   body.zc-druck #app,body.zc-druck #tabbar,body.zc-druck #cs-fab,body.zc-druck #toast,body.zc-druck .kein-druck{display:none!important}
@@ -796,6 +915,9 @@ const THEMES={
              farben:{cyan:'#d4af37',green:'#3fcf8e',red:'#ff7a7a',yellow:'#f0b04a',orange:'#f0b04a'}},
   zclight:  {seite:'#f3f5f8',label:'Zimmermann Capital · Hell',zc:true,hell:true,
              farben:{cyan:'#17325c',green:'#0f7a4f',red:'#c0362c',yellow:'#a35c00',orange:'#a35c00'}},
+  // v3.69 Depot-Cockpit: helle Variante im Stil der neugestalteten RG-4.0-Kopie
+  cockpit:  {seite:'#f1f2f6',label:'Depot-Cockpit',zc:true,hell:true,
+             farben:{cyan:'#1d4ed8',green:'#0a7a4d',red:'#c81e1e',yellow:'#9a6a00',orange:'#9a6a00'}},
   // Light Mode: dunklere Farbwerte, damit sie auf weissem Grund denselben Kontrast tragen
   light:    {label:'Light Mode',         hell:true,
              farben:{cyan:'#2563EB',green:'#059669',red:'#DC2626',yellow:'#D97706',orange:'#D97706'}}
@@ -991,10 +1113,12 @@ function klassenName(pos){
   return k===null?((pos&&pos.isin)||''):KLASSEN[k];
 }
 const KLASSEN=['Globale Aktien','Schwellenländer','Anleihen','Dividenden/Covered','Tagesgeld'];
-const APP_VERSION='3.70';
+const APP_VERSION='3.72';
 const APP_CHANGELOG=[
-  {v:'3.70',d:'2026-12-06',t:'Neue Box „Depot-Zuwachs je Jahr · Soll gegen Ist“. Erwartung (Berechnung 06.12.2026, Zielgewichte der fuenf ETF auf 100 % hochgerechnet): Kurs +5,4 % p. a. (Ø +0,44 %/Monat), Ausschuettungsrendite 3,9 %, Gesamtrendite +10,1 % p. a. (Ø +0,80 %/Monat); Sparrate nicht enthalten. Ist aus den Monatsmesspunkten nach Modified Dietz — Kurs ohne, Gesamt mit eingegangenen Ausschuettungen, Einzahlungen herausgerechnet. Kacheln seit Start, kumuliertes Diagramm mit Soll-Pfaden bis Jahresende, Balken fuer das laufende Jahr, Jahres- und Monatstabelle mit Euro-Betraegen.'},
-  {v:'3.69',d:'2026-12-06',t:'Neue Box „Wertentwicklung je ETF · Soll gegen Ist“. Erwartung laut Tabelle vom 06.12.2026 (Ø Kursentwicklung): SPYD +0,81 %/Monat (+10,2 % p. a.), VDIV +0,59 % (+7,4 %), VHYL +0,51 % (+6,3 %), JEPQ +0,12 % (+1,5 %), DXSA −0,06 % (−0,7 %). Verglichen wird Kurs gegen Kurs ohne Ausschuettungen; Ist aus den monatlichen Messpunkten (verlaufM) und dem aktuellen Kurs, Soll = Startkurs × (1 + Ø Monat)^Monate tagesgenau. Startmonat waehlbar. Tabelle mit Ist/Soll seit Start, Abweichung in Prozentpunkten, Ist p. a. (ab drei Monaten) und Wirkung auf den heutigen Bestand in €; Diagramm der Abweichung aller ETF bzw. Soll-Pfad gegen Ist je ETF bis 12 Monate in die Zukunft; Balken Ø pro Monat Soll gegen Ist; Monats- und Jahresabgleich. zcChart kann Luecken (fehlende Monate) darstellen.'},
+  {v:'3.72',d:'2026-12-12',t:'CSV-Import korrigiert: (1) Mehrere gleiche Kaeufe am selben Tag (gleiche ISIN und Stueckzahl) werden einzeln gezaehlt und nicht mehr zu einem zusammengefasst. (2) Rueckbuchungen von Ausschuettungen (negativer Betrag) heben die urspruengliche Zahlung auf, statt ignoriert zu werden. (3) Zwei Ausschuettungen derselben ISIN am selben Tag ueberschreiben sich nicht mehr, sondern werden addiert.'},
+  {v:'3.71',d:'2026-12-10',t:'zielExport im JSON-Backup erweitert: Steuersatz sowie je ISIN Teilfreistellung und Ausschuettungstermine (laufendes und naechstes Jahr, Betrag je Anteil in EUR brutto wie im Kalender, bei vergangenen Ex-Tagen mit Stueckzahl am Ex-Tag). Damit zeigt die RG-4.0-Variante Netto-Ausschuettung und naechste Zahlung wie das Dashboard. Sonst keine Aenderung.'},
+  {v:'3.70',d:'2026-12-10',t:'JSON-Backup enthaelt zusaetzlich den Block zielExport: Sparrate, Sparende, Ziel netto im Monat (real/nominal), Soll-Depot zum Sparende und Soll-Ausschuettung laut E3b-S, aktuelle Prognose, Pauschbetrag des Jahres. Die Soll-Werte stehen im Code und waren bisher in keinem Backup enthalten; die RG-4.0-Variante liest sie beim Import. Der eigene Import ignoriert das Feld, sonst keine Aenderung.'},
+  {v:'3.69',d:'2026-12-10',t:'Neues Erscheinungsbild „Cockpit" (Einstellungen → Erscheinungsbild, vierte Option neben Auto, Dunkel, Hell). Uebernimmt die Optik der neugestalteten RG-4.0-Variante (Depot-Cockpit): heller Verlaufsgrund, weisse Karten mit weichem Schatten und Radius 24–32 px, Verlaufskarte fuer „Heute", schwarz umrandete Karte „Naechste Aktion", schwarze Pillen-Knoepfe, schwebende Pillen-Navigation auf iPhone/iPad, Seitenleiste im selben Stil auf dem Mac. Umgesetzt als eigenes Theme theme-cockpit auf Basis der hellen ZC-Tokens; reine CSS-Aenderung plus Auswahlknopf — keine Aenderung an Daten, Speicherformat oder Rechnungen. Die Funktionen der Vorlage (leerer Start, Export) wurden bewusst nicht uebernommen, da RebalGold sie bereits hat.'},
   {v:'3.68',d:'2026-12-03',t:'Entscheidung E3b-S umgesetzt (Einzelbericht 03.12.2026). (1) Neues Depot „Dividendendepot 2041" wird einmalig angelegt: VDIV 28 %, DXSA 20 %, SPYD 20 %, XGSD 12 %, VHYL 10 %, JEPQ 10 %, Rate 1.450 € ab 01/2027; Altbestaende SPGA, JGPI, QYLE, ISPA mit Ziel 0 % (pausiert, nicht verkauft, Ausschuettungen zaehlen). Bestand, Lose, Einstand und Kurse je ISIN aus den vorhandenen Positionen, TER laut Bericht, Kurs-CAGR = Gesamtrendite ab 2016 minus Ausschuettungsrendite, Teilfreistellung JEPQ 30 %, JEPQ mit konstanter Ausschuettungsrendite. Die bisherigen Dividenden-Depots (DIV ETF Depot, ReBal 1, ReBal 2) werden nicht mehr bespart (Rate 0 €), bleiben aber vorerst drin; die Wachstums-Depots bleiben unveraendert. (2) Ziele werten nur noch dieses Depot aus; Soll = E3b-S (534.041,34 € Depot A 09/2041, 1.119,30 €/Monat 2042, Gesamtvermoegen 635.271,55 €, Puffer, Mischentnahme, Jahres- und Monatstabelle). Soll-ETF werden ueber die ISIN zugeordnet. (3) Buy-Only rechnet in diesem Depot auf das Gesamtdepot inkl. Altbestaende — Aufteilung Januar 2027 wie im Bericht. (4) Feste Quartalsraten (C3) mit Neuberechnung je Quartal und Hinweis im Handlungsbedarf. (5) Kauftag 3. statt 4.'},
   {v:'3.67',d:'2026-11-15',t:'Verkaeufe aus dem CSV-Import werden gebucht: Der Bestand sinkt (aelteste Lose zuerst, datiert, auch in gespiegelten Depots), bereits ausgezahlte Ausschuettungen bleiben unveraendert. Kaeufe und Verkaeufe werden chronologisch verarbeitet. Doppelschutz: ein erneuter Import bucht weder Verkaeufe noch bereits verkaufte Kaeufe noch einmal. Reicht der Bestand fuer einen Verkauf nicht, wird nichts gekuerzt und die Position genannt. Beispiel: ISPA 41,01 → 31,01 Stueck, IWQU.L 0,788 → 0.'},
   {v:'3.66',d:'2026-11-15',t:'Pruefbericht abgearbeitet (22 Punkte + Kleinigkeiten) auf Basis 3.65. Eingabe: Geldbetraege mit Tausenderpunkt („1.430,00“) werden richtig gelesen, negative Raten, Teilfreistellung und Wechselkurse abgefangen. Ziele: ein Zielsystem (SOLL, Ziel 09/2041, altes PLAN-Array entfernt), Ist und Soll durchgaengig netto gegen netto, „Soll heute“ tagesgenau und nur noch eine Berechnung, Warnhinweise unter den Detailtabellen vergleichen mit der Jahrestabelle. Verkaeufe: datiert, bereits ausgezahlte Ausschuettungen bleiben unveraendert. Gespiegelte ISIN teilen Bestand, Lose und Einstand. Sparplan: Aufteilung nach Zielquote summiert auf die Rate und zeigt Buy-Only daneben; Rebalancing und „Vollstaendig ausgleichen“ rechnen auf aktiver Basis; pausierte Position zeigt den echten Ist-Anteil. Depot-Tabelle: „Div gesamt“ ist die Summe der Monatsdividenden. Ausschuettungsrendite wird aus dem aktuellen Bestand gerechnet. Import: Teilimport ueberschreibt nichts, falsches Zahlungsjahr wird verworfen, Bestaende-Import wirkt, Kaeufe groesser als der Anfangsbestand werden abgelehnt, Vollimport behandelt Positionen ausserhalb der CSV richtig. Yahoo-Kurse in Fremdwaehrung werden nach EUR umgerechnet.'},
@@ -1855,7 +1979,7 @@ function saveState(){
 // v3.62: eine Feldliste fuer Laden UND Backup-Import — vorher uebernahm der Import nur sechs Felder.
 const STATE_KEYS=['tab','view','subIdx','posIdx','divCalYear','divSelMonth','jeEtfOffen','hbOffen','jahresCheckQuittiert','datenCheckQuittiert','ausschuettungen','erhalteneDivs','fx','trackingStart','currentTheme','theme','jahresPruefungen','fondsDetails','uiClean','cleanOffen','selectedSparIdx',
                   'sparrate','portfolios','strategyV','steuer','kursDatum','prog',
-                  'themeAuto','designV8','routine','kaufErledigt','kauflistePf','hmQuittiert','stress','alarmQuittiert','steuerJahr','kons','gesehenVersion','wertHistorie','verlaufM','kursJan','importArt','kursQuittiert','wzStart','wzEtf'];
+                  'themeAuto','designV8','routine','kaufErledigt','kauflistePf','hmQuittiert','stress','alarmQuittiert','steuerJahr','kons','gesehenVersion','wertHistorie','verlaufM','kursJan','importArt','kursQuittiert'];
 function loadState(){
   try{
     const raw=localStorage.getItem(STORAGE_KEY);
@@ -2550,9 +2674,7 @@ function zieleBlock(){
   ${monatlicheDividendenBlock()}
   ${dividendeJeEtfBlock()}
   ${prognoseBlock()}
-  ${vermoegensVerlaufBlock()}
-  <div class="card"><div class="ctitle">Wertentwicklung je ETF · Soll gegen Ist</div>${wzSollIstInhalt()}</div>
-  <div class="card"><div class="ctitle">Depot-Zuwachs je Jahr · Soll gegen Ist</div>${dzInhalt()}</div>`}
+  ${vermoegensVerlaufBlock()}`}
 
   <div class="card">
     <div class="ctitle">ZIEL ${SOLL.zielJahr} · SZENARIO A</div>
@@ -2720,8 +2842,6 @@ function screenDashboardClean(){
     ${pf?cleanSektion('ziele','Ziele '+(SOLL?SOLL.zielJahr:''),(()=>{const p=progParam();const a=zcAuswertung(zcSimulation(p));return a?'Prognose '+EUR0(a.monNetto)+' · '+zcZahl(a.monNetto/zcZielWert(p)*100,0)+' %':PCT(fort);})(),()=>zielKopf):''}
     ${pf?cleanSektion('div','Dividenden '+state.divCalYear,EUR0(nettoMon)+' netto/Mon',()=>monatlicheDividendenBlock()+dividendeJeEtfBlock()):''}
     ${pf?cleanSektion('wert','Wertentwicklung (gemessen)',(()=>{const z=wertentwicklung();const l=z[z.length-1];return l&&l.kum!=null?(l.kum>=0?'+':'−')+zcZahl(Math.abs(l.kum*100),2)+' %':'seit '+(z[0]?MON[+z[0].k.slice(5,7)-1]+' '+z[0].k.slice(0,4):'heute');})(),()=>`<div class="card">${wertentwicklungInhalt()}</div>`):''}
-    ${pf?cleanSektion('wzsi','Wertentwicklung je ETF · Soll/Ist',wzKurzinfo(),()=>`<div class="card">${wzSollIstInhalt()}</div>`):''}
-    ${pf?cleanSektion('dz','Depot-Zuwachs je Jahr · Soll/Ist',dzKurzinfo(),()=>`<div class="card">${dzInhalt()}</div>`):''}
     ${pf?cleanSektion('entnahme','Entnahmephase ab '+(()=>{const p=progParam();const[y,m]=p.sparEnde.split('-').map(Number);return MON[m%12]+' '+(m===12?y+1:y);})(),'Puffer '+(()=>{try{const e=entnahmeDaten();return e?EUR0(e.empf):'—';}catch(x){return'—';}})(),()=>`<div class="card">${entnahmeInhalt()}</div>`):''}
     ${pf?cleanSektion('prog','Ausschüttung aus heutigem Bestand',EUR0(zDivJahrNetto(progJ)/12)+'/Mon '+progJ,()=>prognoseBlock()):''}
     ${pf&&verlauf?cleanSektion('verlauf','Vermögensverlauf',vGew!==null?(vGew>=0?'+':'')+PCT(vGew):'',()=>vermoegensVerlaufBlock()):''}
@@ -3497,10 +3617,18 @@ function parseTransaktionsCSV(t){
     }else if(typ==='SELL'){
       if(stk<0&&kurs>0)out.push({datum,isin,a:Math.abs(stk),b:kurs,quelle:'CSV',typ:'verkauf'});
     }else if(typ==='DIVIDEND'||typ==='DISTRIBUTION'){
-      if(betrag>0)out.push({datum,isin,a:betrag,steuer,quelle:'CSV',istDividende:true});
+      if(betrag!==0)out.push({datum,isin,a:betrag,steuer,quelle:'CSV',istDividende:true});
     }
   }
-  return out;
+  // Rueckbuchung einer Ausschuettung (negativer Betrag, gleicher Tag, gleiche ISIN) hebt die urspruengliche Buchung auf.
+  // Eine Rueckbuchung ohne passendes Gegenstueck im Export bleibt unberuecksichtigt (wie bisher).
+  for(let q=out.length-1;q>=0;q--){
+    const neg=out[q];
+    if(!neg||!neg.istDividende||!(neg.a<0))continue;
+    const j=out.findIndex(o=>o.istDividende&&o.a>0&&o.datum===neg.datum&&o.isin===neg.isin&&Math.abs(o.a+neg.a)<0.005);
+    if(j>=0){out.splice(Math.max(j,q),1);out.splice(Math.min(j,q),1);}
+  }
+  return out.filter(x=>!x.istDividende||x.a>0);
 }
 
 // Erkennt die Belegart automatisch
@@ -3653,6 +3781,19 @@ function istLosVorhanden(isin,datum,stueck){
     return summe>0&&Math.abs(summe-stueck)<1e-4;
   });
 }
+// Zaehlt vorhandene Lose (auch verkaufte) mit gleichem Datum und gleicher Stueckzahl. Damit gehen mehrere gleiche Kaeufe
+// am selben Tag nicht verloren: der n-te gleiche Kauf eines Imports gilt nur als vorhanden, wenn mindestens n Lose existieren.
+function anzahlLose(isin,datum,stueck){
+  const t=positionenMitIsin(isin)[0];if(!t)return 0;
+  const pos=t.pos;
+  return posLots(pos).filter(l=>l.d===datum&&l.typ!=='anfang'&&Math.abs((l.stueck||0)-stueck)<1e-4).length
+        +(pos.verkLose||[]).filter(v=>v.d===datum&&v.typ!=='anfang'&&Math.abs((v.stueck||0)-stueck)<1e-4).length;
+}
+function kaufNeu(x,seen){
+  const sk=x.isin+'|'+x.datum+'|'+(Math.round(x.a*1e4)/1e4);
+  const nr=seen[sk]=(seen[sk]||0)+1;
+  return nr===1?!istLosVorhanden(x.isin,x.datum,x.a):anzahlLose(x.isin,x.datum,x.a)<nr;
+}
 function importKaeufe(){
   const alle=parseImportText(gsQuelle||gs('imp_text'));
   if(alle.fehler){showToast(alle.fehler);return;}
@@ -3662,7 +3803,7 @@ function importKaeufe(){
   if(!r.length){showToast('Keine Kaufdaten enthalten — für Ausschüttungen die untere Box nutzen');return;}
   const imBestand=document.getElementById('imp_kauf_bestand')?.checked;
   let neu=0,uebersprungen=0,unbekannt=[],verkaeufe=0,verkFehler=[],betroffen=[];
-  let vorBeginn=0,zuGross=0;
+  let vorBeginn=0,zuGross=0;const kaufSeen={};
   r.sort((a,b)=>a.datum<b.datum?-1:a.datum>b.datum?1:((a.typ==='verkauf'?1:0)-(b.typ==='verkauf'?1:0)));
   r.forEach(x=>{
     if(_plausiSkip.has(plausiKey(x)))return;
@@ -3692,7 +3833,7 @@ function importKaeufe(){
     const treffer=positionenMitIsin(x.isin);
     if(!treffer.length){if(!unbekannt.includes(x.isin))unbekannt.push(x.isin);return;}
     if(!(x.a>0)||!(x.b>0)){uebersprungen++;return;}
-    if(istLosVorhanden(x.isin,x.datum,x.a)){uebersprungen++;return;}
+    if(!kaufNeu(x,kaufSeen)){uebersprungen++;return;}
     // „steckt im Anfangsbestand": der Kauf wird vom Anfangsbestand abgezogen. Reicht der nicht, waere der Kauf
     // doppelt gezaehlt (Bestand wuerde um die volle Menge wachsen) — dann ablehnen statt still addieren.
     if(imBestand&&treffer.some(({pos})=>{const anf=posLots(pos).find(l=>l.typ==='anfang');return !anf||anf.stueck<x.a-1e-9;})){zuGross++;return;}
@@ -3742,7 +3883,8 @@ function csvUebersicht(){
   if(!r.length)return null;
   const k=r.filter(x=>x.typ==='kauf'),v=r.filter(x=>x.typ==='verkauf'),d=r.filter(x=>x.istDividende);
   const daten=r.map(x=>x.datum).sort();
-  const neueLose=k.filter(x=>x.datum>=TRACKING_START&&!istLosVorhanden(x.isin,x.datum,x.a)).length;
+  const seenL={};
+  const neueLose=k.filter(x=>x.datum>=TRACKING_START&&kaufNeu(x,seenL)).length;
   // Kaeufe vor dem Erfassungsbeginn kann „Aktualisieren" nicht einbuchen — sie steckten per
   // Definition schon im Anfangsbestand. Nur „Neu aufbauen" holt sie als einzelne Lose herein.
   const vorBeginn=k.filter(x=>x.datum<TRACKING_START).length;
@@ -3750,11 +3892,11 @@ function csvUebersicht(){
   // Aufschluesselung je Teil-Portfolio: dieselbe ISIN kann in mehreren Toepfen liegen
   // Jede Transaktion zaehlt genau einmal — zugerechnet dem fuehrenden Portfolio ihrer ISIN.
   // Dadurch ergibt die Aufschluesselung in der Summe wieder die Gesamtzahlen oben.
-  const proPf={};
+  const proPf={};const seenP={};
   r.forEach(x=>{
     const n=fuehrendesPortfolio(x.isin,reg)||'(keinem Portfolio zugeordnet)';
     const e=proPf[n]=proPf[n]||{kaeufe:0,verkaeufe:0,divs:0,isins:new Set(),neu:0,spiegel:new Set()};
-    if(x.typ==='kauf'){e.kaeufe++;if(x.datum>=TRACKING_START&&!istLosVorhanden(x.isin,x.datum,x.a))e.neu++;}
+    if(x.typ==='kauf'){e.kaeufe++;if(x.datum>=TRACKING_START&&kaufNeu(x,seenP))e.neu++;}
     else if(x.typ==='verkauf')e.verkaeufe++;
     else if(x.istDividende)e.divs++;
     e.isins.add(x.isin);
@@ -3847,7 +3989,8 @@ function manuellVorschau(){
   const v=bek.filter(x=>x.typ==='verkauf');
   const d=bek.filter(x=>x.istDividende);
   const b=bek.filter(x=>x.istBestand);
-  const neu=k.filter(x=>x.datum>=TRACKING_START&&!istLosVorhanden(x.isin,x.datum,x.a)).length;
+  const seenM={};
+  const neu=k.filter(x=>x.datum>=TRACKING_START&&kaufNeu(x,seenM)).length;
   el.innerHTML=`<div style="font-size:13px">${[k.length&&`${k.length} Käufe`,v.length&&`${v.length} Verkäufe`,d.length&&`${d.length} Ausschüttungen`,b.length&&`${b.length} Bestände`].filter(Boolean).join(' · ')}</div>
     <div style="font-size:12px;color:var(--t3);margin-top:2px">${[...new Set(bek.map(x=>isinKuerzel(x.isin,reg)))].join(', ')}</div>
     ${k.length?`<div style="font-size:12px;color:${neu?N.green:'var(--t3)'};margin-top:4px">${neu?neu+' neue Käufe ab Erfassungsbeginn':'Keine neuen Käufe ab Erfassungsbeginn'}</div>`:''}`;
@@ -3905,7 +4048,7 @@ function importDividenden(){
   const r=alle.filter(x=>x.istDividende);
   if(!r.length){showToast('Keine Ausschüttungen enthalten — für Käufe die obere Box nutzen');return;}
   if(!state.erhalteneDivs)state.erhalteneDivs={};
-  let n=0,unbekannt=[];
+  let n=0,unbekannt=[];const imStapel={};
   r.forEach(x=>{
     if(_plausiSkip.has(plausiKey(x)))return;
     if(!ISIN_TICKER[x.isin]){if(!unbekannt.includes(x.isin))unbekannt.push(x.isin);return;}
@@ -3915,8 +4058,12 @@ function importDividenden(){
     if(!state.erhalteneDivs[jahr][x.isin])state.erhalteneDivs[jahr][x.isin]=[];
     const liste=state.erhalteneDivs[jahr][x.isin];
     const vorhanden=liste.find(e=>e.pay===x.datum);
-    if(vorhanden){vorhanden.betrag=x.a;vorhanden.steuer=x.steuer||0;vorhanden.art=importArt();}
+    const sk=x.isin+'|'+x.datum;
+    // Mehrere Zahlungen derselben ISIN am selben Tag innerhalb eines Imports werden addiert; ein erneuter Import ueberschreibt wie bisher
+    if(vorhanden&&imStapel[sk]){vorhanden.betrag+=x.a;vorhanden.steuer=(vorhanden.steuer||0)+(x.steuer||0);}
+    else if(vorhanden){vorhanden.betrag=x.a;vorhanden.steuer=x.steuer||0;vorhanden.art=importArt();}
     else liste.push({pay:x.datum,betrag:x.a,steuer:x.steuer||0,art:importArt()});
+    imStapel[sk]=1;
     n++;
   });
   render();zeigeDivAbgleich();
@@ -6212,7 +6359,7 @@ function setzeDesign(wahl){
 function designWahl(){
   if(state.themeAuto)return'auto';
   const t=state.currentTheme||'';
-  return t==='theme-zc'?'zc':t==='theme-zclight'?'zclight':'alt';
+  return t==='theme-zc'?'zc':t==='theme-zclight'?'zclight':t==='theme-cockpit'?'cockpit':'alt';
 }
 try{
   const mq=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)');
@@ -6224,8 +6371,8 @@ function designKarte(){
   const seg=(id,lb)=>`<button class="${w===id?'on':''}" onclick="setzeDesign('${id}')">${lb}</button>`;
   return`<div class="card" style="margin-bottom:14px">
     <div class="ctitle">Erscheinungsbild</div>
-    <div class="ui-schalter">${seg('auto','Automatisch')}${seg('zc','Dunkel')}${seg('zclight','Hell')}</div>
-    <p class="hint" style="margin-top:8px">${w==='auto'?`Folgt der Systemeinstellung von iPhone und Mac — gerade ${systemDunkel()?'dunkel':'hell'}.`:w==='alt'?'Ein klassisches Theme ist aktiv. „Automatisch" schaltet auf das Zimmermann-Capital-Design.':'Feste Einstellung, unabhängig vom System.'}</p>
+    <div class="ui-schalter">${seg('auto','Auto')}${seg('zc','Dunkel')}${seg('zclight','Hell')}${seg('cockpit','Cockpit')}</div>
+    <p class="hint" style="margin-top:8px">${w==='auto'?`Folgt der Systemeinstellung von iPhone und Mac — gerade ${systemDunkel()?'dunkel':'hell'}.`:w==='alt'?'Ein klassisches Theme ist aktiv. „Auto" schaltet auf das Zimmermann-Capital-Design.':w==='cockpit'?'Depot-Cockpit: helles Design mit Verlaufskarte, weichen Karten und schwebender Navigation — aus der neugestalteten RG-4.0-Variante. Feste Einstellung, unabhängig vom System.':'Feste Einstellung, unabhängig vom System.'}</p>
     <div class="ctitle" style="margin-top:14px">Aufbau</div>
     <div class="ui-schalter">
       <button class="${clean?'on':''}" onclick="setUiModus(true)">Kompakt</button>
@@ -6255,7 +6402,6 @@ function zcKurz(v,einheit){
   return einheit==='%'?s+' %':s;
 }
 function zcWertText(v,einheit){
-  if(v===null||v===undefined)return'—';   // v3.69: Luecke im Diagramm
   if(einheit==='%')return PCT(v);
   if(einheit==='€')return zcEur(v,Math.abs(v)<100?2:0);
   return zcZahl(v,2)+(einheit?' '+einheit:'');
@@ -6263,18 +6409,17 @@ function zcWertText(v,einheit){
 function zcChart(serien,labels,opt){
   const o=Object.assign({h:170,einheit:'€',legende:true,achse:true,stapel:false},opt||{});
   const n=(labels||[]).length;if(n<2||!serien||!serien.length)return'';
-  const S=serien.map((s,si)=>({name:s.name||'',werte:(s.werte||[]).map(v=>o.luecken&&(v===null||v===undefined||isNaN(v))?null:(+v||0)),
+  const S=serien.map((s,si)=>({name:s.name||'',werte:(s.werte||[]).map(v=>+v||0),
     farbe:s.farbe||zcReihenFarbe(si),
     gestrichelt:s.gestrichelt!==undefined?!!s.gestrichelt:/soll|einstand|eingezahlt|basis/i.test(s.name||'')}));
   let cum=null;
   if(o.stapel){cum=[];const sum=Array(n).fill(0);S.forEach(s=>{const u=sum.slice();s.werte.forEach((v,i)=>sum[i]+=v);cum.push({u,o:sum.slice()});});}
-  const alle=o.stapel?cum[cum.length-1].o:S.flatMap(s=>s.werte).filter(v=>v!==null);   // v3.69: Luecken zaehlen nicht
+  const alle=o.stapel?cum[cum.length-1].o:S.flatMap(s=>s.werte);
   const rohMax=Math.max(...alle,0),rohMin=o.stapel?0:Math.min(...alle,0);
   const tk=o.achse?zcTicks(rohMin,rohMax,4):[rohMin,rohMax||1];
   const min=tk[0],max=tk[tk.length-1],sp=(max-min)||1;
   const X=i=>i/(n-1)*100,Y=v=>100-(v-min)/sp*100;
-  // v3.69: null = Luecke, die Linie setzt danach neu an
-  const linie=w=>{let neu=true;return w.map((v,i)=>{if(v===null){neu=true;return'';}const t=`${neu?'M':'L'}${X(i).toFixed(2)},${Y(v).toFixed(2)}`;neu=false;return t;}).filter(Boolean).join(' ');};
+  const linie=w=>w.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(2)},${Y(v).toFixed(2)}`).join(' ');
   let pfade='';
   if(o.stapel){
     pfade=S.map((s,si)=>{const ob=cum[si].o,un=cum[si].u;
@@ -6282,7 +6427,7 @@ function zcChart(serien,labels,opt){
       return`<path d="${d}" fill="${s.farbe}" opacity=".78"/>`;}).join('');
   }else{
     pfade=S.map(s=>{const d=linie(s.werte);
-      const fl=s.gestrichelt||S.length>2||s.werte.includes(null)?'':`<path d="${d} L100,${Y(Math.max(min,0)).toFixed(2)} L0,${Y(Math.max(min,0)).toFixed(2)} Z" fill="${s.farbe}" opacity=".10"/>`;
+      const fl=s.gestrichelt||S.length>2?'':`<path d="${d} L100,${Y(Math.max(min,0)).toFixed(2)} L0,${Y(Math.max(min,0)).toFixed(2)} Z" fill="${s.farbe}" opacity=".10"/>`;
       return`${fl}<path d="${d}" fill="none" stroke="${s.farbe}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"${s.gestrichelt?' stroke-dasharray="5 4"':''}/>`;}).join('');
   }
   const id='zc'+(++_zcChartN);
@@ -6298,7 +6443,7 @@ function zcChart(serien,labels,opt){
   const leg=o.legende&&S.length>0&&(S.length>1||o.stapel)?`<div class="zc-leg">${S.map(s=>`<span>${o.stapel
       ?`<i class="feld" style="background:${s.farbe}"></i>`
       :`<i class="strich${s.gestrichelt?' gestr':''}" style="border-color:${s.farbe}"></i>`}${zcEsc(s.name)}</span>`).join('')}</div>`:'';
-  const beschr=S.map(s=>{let j=n-1;while(j>0&&s.werte[j]===null)j--;return`${s.name}: ${zcWertText(s.werte[j],o.einheit)} (${labels[j]})`;}).join(', ');
+  const beschr=S.map(s=>`${s.name}: ${zcWertText(s.werte[n-1],o.einheit)} (${labels[n-1]})`).join(', ');
   return`<div class="zc-chart${o.achse?'':' ohne-achse'}" data-chart="${id}" style="height:${o.h}px" role="img" aria-label="${zcEsc(beschr)}">
     <div class="zc-area">${ach}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${pfade}</svg><div class="zc-guide"></div><div class="zc-dots"></div></div>
     <div class="zc-tip"></div></div>${leg}`;
@@ -6317,7 +6462,6 @@ function zcChartZeige(el,clientX){
   const g=el.querySelector('.zc-guide');g.style.left=x+'%';g.style.display='block';
   el.querySelector('.zc-dots').innerHTML=d.S.map((s,si)=>{
     const v=d.stapel?d.cum[si].o[i]:s.werte[i];
-    if(v===null)return'';
     return`<span class="zc-dot" style="left:${x}%;top:${Y(v)}%;background:${s.farbe}"></span>`;}).join('');
   const zeilen=d.S.map(s=>`<div class="r"><span><i style="background:${s.farbe}"></i>${zcEsc(s.name)}</span><span>${zcWertText(s.werte[i],d.einheit)}</span></div>`).join('')
     +(d.stapel&&d.S.length>1?`<div class="r"><span>Summe</span><span>${zcWertText(d.cum[d.cum.length-1].o[i],d.einheit)}</span></div>`:'');
@@ -6410,8 +6554,6 @@ function heuteZielAktionBlock(){
       <div class="zeile"><span>Nächste Zahlung</span><b>${nz?`${zcEsc(nz.ticker)} · ${zcDatum(nz.pay).slice(0,6)} · ${zcEur(nz.betrag,2)}`:'—'}</b></div>
       <div class="zeile"><span>Alle Depots</span><b>${zcEur(gesamt)}</b></div>
       <div class="zeile" style="cursor:pointer" onclick="zeigeWertentwicklung()"><span>Wertentwicklung gemessen</span><b>${(()=>{const z=wertentwicklung();const l=z[z.length-1];return l&&l.kum!=null?(l.kum>=0?'+':'−')+zcZahl(Math.abs(l.kum*100),2)+' % ›':'ab '+(z[0]?MON[+z[0].k.slice(5,7)-1]:'heute')+' ›';})()}</b></div>
-      <div class="zeile" style="cursor:pointer" onclick="zeigeWzSollIst()"><span>ETF Soll/Ist (Kurs)</span><b>${wzKurzinfo()||'—'} ›</b></div>
-      <div class="zeile" style="cursor:pointer" onclick="zeigeDepotZuwachs()"><span>Depot-Zuwachs Soll/Ist</span><b>${dzKurzinfo()||'—'} ›</b></div>
       ${verlauf&&verlauf.wert.length>2?`<div class="zc-spark">${zcChart([{name:'Wert',werte:verlauf.wert,farbe:N.cyan,gestrichelt:false}],verlauf.labels,{h:70,achse:false,legende:false})}</div>`:''}
     </section>
     <section class="zc-k" aria-label="Ziel">
@@ -6868,12 +7010,12 @@ function konsRueckgaengig(){
 }
 
 // ---------- T2 · Neu in dieser Version ----------
-const NEU_IN={v:'3.70',punkte:[
-  'Neue Box „Depot-Zuwachs je Jahr · Soll gegen Ist": Kurs +5,4 % und Gesamtrendite +10,1 % p. a. gegen die gemessene Rendite, Sparrate herausgerechnet.',
-  'Mit Kacheln seit Start, kumuliertem Diagramm, Balken für das laufende Jahr, Jahres- und Monatstabelle in Prozent und Euro.',
-  '— aus v3.69: —',
-  'Neue Box „Wertentwicklung je ETF · Soll gegen Ist": SPYD, VDIV, VHYL, JEPQ und DXSA gegen deine erwartete Ø-Kursentwicklung je Monat und Jahr.',
-  'Abweichung in Prozentpunkten und in € auf deinen Bestand, Diagramm mit Soll-Pfad 12 Monate voraus, Monats- und Jahresabgleich.',
+const NEU_IN={v:'3.72',punkte:[
+  'CSV-Import: gleiche Käufe am selben Tag gehen nicht mehr verloren, Rückbuchungen von Ausschüttungen werden verrechnet, und zwei Ausschüttungen am selben Tag überschreiben sich nicht mehr.',
+  '— aus v3.71: —',
+  'Das JSON-Backup enthält zusätzlich Ausschüttungstermine, Teilfreistellung und Steuersatz – für die Box „Heute“ in der RG-4.0-Variante.',
+  'Das JSON-Backup enthält jetzt auch deine Ziele (Soll E3b-S, Sparende, Ziel netto im Monat) – für den Import in die RG-4.0-Variante.',
+  'Neues Erscheinungsbild „Cockpit": helles Design mit Verlaufskarte, weichen Karten und schwebender Navigation. Einstellungen → Erscheinungsbild → Cockpit.',
   '— aus v3.68: —',
   'Neues Depot „Dividendendepot 2041" nach deiner Entscheidung E3b-S (Bericht 03.12.2026), Rate 1.450 € ab Januar 2027.',
   'Ziele und Soll laufen jetzt gegen E3b-S: 534.041 € Depot A zum Sparende, 1.119,30 € netto im Monat 2042.',
@@ -7271,328 +7413,6 @@ function zeigeWertentwicklung(){
     <div class="btnrow"><button class="btn btn-gh" style="flex:1" onclick="closeModal()">Schließen</button></div>`,true);
 }
 
-// ===== v3.69 · SOLL-IST-WERTENTWICKLUNG JE ETF =====
-// Erwartung: Mikes Tabelle vom 06.12.2026 — durchschnittliche Kursentwicklung je ETF (Ø pro Monat und pro Jahr).
-// Verglichen wird KURS gegen KURS, ohne Ausschuettungen: die Tabelle ist eine reine Kurs-Erwartung (JEPQ +1,5 % p. a.
-// bei rund 11 % Ausschuettung und DXSA −0,7 % p. a. sind nur als Kurswerte plausibel). Ausschuettende ETF fallen am
-// Ex-Tag um die Ausschuettung — dieser Kursrueckgang steckt also bereits in der Erwartung.
-// Ist = Kurse aus den monatlichen Messpunkten (verlaufM, je Monat der letzte Stand) und fuer den laufenden Monat der
-// aktuelle Kurs. Soll = Startkurs × (1 + Ø pro Monat)^(Monate seit Start), Monate tagesgenau (365,25 / 12 Tage).
-// Gerechnet wird mit dem Monatswert; der Jahreswert der Tabelle ist dessen Hochrechnung ((1+m)^12 − 1) und dient zur Anzeige.
-const WZ_ERWARTUNG=[
-  {t:'SPYD',isin:'IE00B6YX5D40',m:0.81,j:10.2},
-  {t:'VDIV',isin:'NL0011683594',m:0.59,j:7.4},
-  {t:'VHYL',isin:'IE00B8GKDB10',m:0.51,j:6.3},
-  {t:'JEPQ',isin:'IE000U9J8HX9',m:0.12,j:1.5},
-  {t:'DXSA',isin:'LU0292095535',m:-0.06,j:-0.7}
-];
-const WZ_QUELLE='Tabelle vom 06.12.2026';
-const WZ_MONAT_TAGE=365.25/12;
-const WZ_SCHWELLE=3;   // Prozentpunkte unter Soll, ab denen die Abweichung rot wird
-
-function wzTage(a,b){return(new Date(b.slice(0,10))-new Date(a.slice(0,10)))/86400000;}   // reine Datumsangaben = UTC, ohne Sommerzeit-Versatz
-function wzMonPlus(k,n){const[y,m]=k.split('-').map(Number);return zcMonKey(new Date(y,m-1+n,1));}
-function wzMonDiff(a,b){const[y1,m1]=a.split('-').map(Number),[y2,m2]=b.split('-').map(Number);return(y2-y1)*12+(m2-m1);}
-function wzLabel(k){return MON[+k.slice(5,7)-1]+' '+k.slice(2,4);}
-function wzVz(v,d){if(v===null||v===undefined||isNaN(v))return'—';return(v>=0?'+':'−')+zcZahl(Math.abs(v),d===undefined?2:d);}
-// Monate mit Messpunkt, in denen mindestens einer der fuenf ETF einen Kurs hat — moegliche Startmonate
-function wzStartKeys(){
-  const v=state.verlaufM||{};
-  return Object.keys(v).sort().filter(k=>WZ_ERWARTUNG.some(e=>((v[k]||{}).kurse||{})[e.isin]>0));
-}
-function wzStartKey(){const ks=wzStartKeys();if(!ks.length)return null;return ks.includes(state.wzStart)?state.wzStart:ks[0];}
-// Position je ISIN — bevorzugt im Zieldepot; gespiegelte ISIN teilen Bestand und Kurs
-function wzPosition(isin){
-  const pf=zielPf();
-  const p=pf&&(pf.positions||[]).find(q=>(q.isin||'').trim().toUpperCase()===isin);
-  if(p)return p;
-  const tr=positionenMitIsin(isin);return tr.length?tr[0].pos:null;
-}
-function wzStatus(abw){
-  if(abw===null||isNaN(abw))return{text:'—',farbe:'var(--t3)'};
-  if(abw>=0)return{text:'über Soll',farbe:N.green};
-  if(abw>=-WZ_SCHWELLE)return{text:'knapp unter Soll',farbe:N.orange};
-  return{text:'unter Soll',farbe:N.red};
-}
-
-function wzDaten(){
-  const s=wzStartKey();if(!s)return null;
-  const v=state.verlaufM||{},heuteK=zcMonKey(),heute=heuteISO();
-  const st=v[s],startTag=(st&&st.d)||(s+'-01');
-  const tagNr=String(Math.min(28,+startTag.slice(8,10)||1)).padStart(2,'0');
-  // Achse: Startmonat bis mindestens 12 Monate danach, mindestens 3 Monate ueber heute hinaus
-  const ende=[wzMonPlus(s,12),wzMonPlus(heuteK,3)].sort().pop();
-  const monate=[];for(let i=0;i<=wzMonDiff(s,ende);i++)monate.push(wzMonPlus(s,i));
-  const labels=monate.map(wzLabel);
-  const keysMess=Object.keys(v).sort().filter(k=>k>=s&&k<heuteK);
-  const etf=WZ_ERWARTUNG.map((e,ei)=>{
-    const farbe=zcReihenFarbe(ei),p0=((st||{}).kurse||{})[e.isin],pos=wzPosition(e.isin);
-    const basis={...e,farbe,pos,ok:false};
-    if(!(p0>0))return basis;
-    const r=e.m/100;
-    const sollAm=d=>(Math.pow(1+r,wzTage(startTag,d)/WZ_MONAT_TAGE)-1)*100;
-    // Ist-Punkte: Messpunkte bis zum Vormonat, dazu der laufende Monat mit dem aktuellen Kurs
-    const pkt={};
-    keysMess.forEach(k=>{const x=v[k];const kurs=((x||{}).kurse||{})[e.isin];if(kurs>0)pkt[k]={d:k===s?startTag:(x.d||k+'-'+tagNr),kurs};});
-    // Startmonat = laufender Monat: dieser Monat ist der Startpunkt, der aktuelle Kurs zaehlt nur in der Tabelle
-    if(s===heuteK)pkt[s]={d:startTag,kurs:p0};
-    else if(pos&&pos.kurs>0)pkt[heuteK]={d:heute,kurs:pos.kurs};
-    else if(v[heuteK]&&(v[heuteK].kurse||{})[e.isin]>0)pkt[heuteK]={d:v[heuteK].d||heute,kurs:v[heuteK].kurse[e.isin]};
-    const tagFuer=k=>pkt[k]?pkt[k].d:(k+'-'+tagNr);
-    // Soll-Linie im festen Monatsraster (glatt); die Abweichung rechnet tagesgenau zum Datum des Messpunkts
-    const soll=monate.map(k=>sollAm(k+'-'+tagNr));
-    const ist=monate.map(k=>pkt[k]?(pkt[k].kurs/p0-1)*100:null);
-    const abwSerie=monate.map((k,i)=>ist[i]===null?null:ist[i]-sollAm(tagFuer(k)));
-    // Aktueller Stand: live (wenn Startmonat = heute) oder letzter Ist-Punkt
-    let jetzt=null;
-    if(s===heuteK&&pos&&pos.kurs>0)jetzt={d:heute,kurs:pos.kurs};
-    else{const lk=Object.keys(pkt).sort().pop();if(lk)jetzt=pkt[lk];}
-    const mon=jetzt?wzTage(startTag,jetzt.d)/WZ_MONAT_TAGE:0;
-    const istPct=jetzt?(jetzt.kurs/p0-1)*100:null;
-    const sollPct=jetzt?sollAm(jetzt.d):null;
-    const abw=istPct===null?null:istPct-sollPct;
-    const istMon=jetzt&&mon>=0.5?(Math.pow(jetzt.kurs/p0,1/mon)-1)*100:null;
-    const istJahr=istMon!==null&&mon>=3?(Math.pow(1+istMon/100,12)-1)*100:null;
-    const stueck=pos?(pos.stueck||0):0;
-    const diffEur=jetzt?stueck*(jetzt.kurs-p0*(1+sollPct/100)):null;
-    // Einzelne Monate und Kalenderjahre: Kursaenderung zwischen aufeinanderfolgenden Punkten gegen das anteilige Soll
-    const pl=Object.keys(pkt).sort().map(k=>({k,...pkt[k]}));
-    if(s===heuteK&&jetzt&&pl.length===1&&jetzt.d!==pl[0].d)pl.push({k:heuteK,...jetzt});
-    const intervall=(a,b)=>({ist:(b.kurs/a.kurs-1)*100,soll:(Math.pow(1+r,wzTage(a.d,b.d)/WZ_MONAT_TAGE)-1)*100});
-    const jeMonat={};
-    for(let i=1;i<pl.length;i++){if(pl[i].k!==pl[i-1].k)jeMonat[pl[i].k]=intervall(pl[i-1],pl[i]);}
-    const jeJahr={};
-    [...new Set(pl.map(x=>x.k.slice(0,4)))].forEach(y=>{
-      const vor=pl.filter(x=>x.k.slice(0,4)<y).pop()||pl[0];
-      const end=pl.filter(x=>x.k.slice(0,4)===y).pop();
-      if(end&&vor&&end!==vor)jeJahr[y]={...intervall(vor,end),von:vor.k,bis:end.k,voll:end.k.slice(5,7)==='12'&&vor.k===(+y-1)+'-12'};
-    });
-    return{...basis,ok:true,p0,startTag,jetzt,mon,istPct,sollPct,abw,istMon,istJahr,stueck,diffEur,
-      soll,ist,abwSerie,jeMonat,jeJahr,ziel12:p0*Math.pow(1+r,12)};
-  });
-  return{s,startTag,heuteK,monate,labels,etf,keys:wzStartKeys()};
-}
-
-function wzBalken(d){
-  const ok=d.etf.filter(e=>e.ok);if(!ok.length)return'';
-  const max=Math.max(0.1,...ok.flatMap(e=>[Math.abs(e.m),Math.abs(e.istMon||0)]));
-  const balken=(v,farbe)=>{if(v===null)return'<div style="height:8px"></div>';
-    const w=Math.max(0.6,Math.min(50,Math.abs(v)/max*50));
-    return`<div style="position:relative;height:8px;margin:2px 0"><div style="position:absolute;top:0;height:8px;border-radius:3px;background:${farbe};${v>=0?'left:50%':'right:50%'};width:${w}%"></div></div>`;};
-  return`<div class="ctitle" style="margin-top:14px">Ø pro Monat · Soll gegen Ist</div>
-    ${ok.map(e=>{const besser=e.istMon!==null&&e.istMon>=e.m;
-      return`<div style="display:grid;grid-template-columns:46px 1fr 112px;gap:8px;align-items:center;padding:5px 0;border-top:1px solid var(--b)">
-        <b style="font-size:13px;color:${e.farbe}">${e.t}</b>
-        <div style="position:relative">${balken(e.m,'var(--t3)')}${balken(e.istMon,besser?N.green:N.red)}
-          <div style="position:absolute;left:50%;top:0;bottom:0;border-left:1px solid var(--b)"></div></div>
-        <div style="font-size:12px;text-align:right;font-variant-numeric:tabular-nums;color:var(--t2)">Soll ${wzVz(e.m)} %<br><span style="color:${e.istMon===null?'var(--t3)':besser?N.green:N.red}">Ist ${e.istMon===null?'—':wzVz(e.istMon)+' %'}</span></div></div>`;}).join('')}
-    <p class="hint" style="margin-top:6px">Grauer Balken = Erwartung laut ${WZ_QUELLE}, farbiger Balken = tatsächlicher Ø pro Monat seit Start (geometrisch, ab einem halben Monat Laufzeit).</p>`;
-}
-
-function wzMatrix(d){
-  const ok=d.etf.filter(e=>e.ok);if(!ok.length)return'';
-  const mk=[...new Set(ok.flatMap(e=>Object.keys(e.jeMonat)))].sort().reverse();
-  const jk=[...new Set(ok.flatMap(e=>Object.keys(e.jeJahr)))].sort().reverse();
-  if(!mk.length)return'<p class="hint" style="margin-top:12px">Die Monatswerte erscheinen, sobald nach dem Startmonat ein weiterer Messpunkt vorliegt.</p>';
-  const zelle=x=>{if(!x)return'<td style="color:var(--t3)">—</td>';const gut=x.ist>=x.soll;
-    return`<td><span style="color:${gut?N.green:N.red};font-weight:600">${wzVz(x.ist)} %</span><br><span style="font-size:11px;color:var(--t3)">Soll ${wzVz(x.soll)}</span></td>`;};
-  return`<div class="ctitle" style="margin-top:14px">Monat für Monat · Kursänderung Ist (Soll anteilig)</div>
-    <div class="hm-wrap"><table class="zc-tab2" style="min-width:${120+ok.length*86}px"><thead><tr><th style="text-align:left">Zeitraum</th>${ok.map(e=>`<th style="color:${e.farbe}">${e.t}<br><span style="font-weight:400">${wzVz(e.m)} %/M</span></th>`).join('')}</tr></thead><tbody>
-    ${mk.map(k=>`<tr><td style="text-align:left">${wzLabel(k)}${k===d.heuteK?' <span style="color:var(--t3);font-size:11px">bis heute</span>':''}</td>${ok.map(e=>zelle(e.jeMonat[k])).join('')}</tr>`).join('')}
-    ${jk.map(y=>`<tr style="border-top:2px solid var(--b)"><td style="text-align:left"><b>Jahr ${y}</b><br><span style="color:var(--t3);font-size:11px">${(()=>{const x=ok.map(e=>e.jeJahr[y]).find(Boolean);return x?(x.voll?'ganzes Jahr':wzLabel(x.von)+' – '+wzLabel(x.bis)):'';})()}</span></td>${ok.map(e=>zelle(e.jeJahr[y])).join('')}</tr>`).join('')}
-    </tbody></table></div>
-    <p class="hint" style="margin-top:6px">Grün = Kurs hat sich in dem Zeitraum besser entwickelt als die anteilige Erwartung, rot = schlechter. Jahreszeilen: von Ende Vorjahr (oder Start) bis zum letzten Messpunkt des Jahres — die Erwartung für ein volles Jahr ist der Jahreswert der Tabelle.</p>`;
-}
-
-function wzSollIstInhalt(){
-  const d=wzDaten();
-  if(!d)return'<p class="hint">Noch kein Messpunkt mit Kursen. Der erste wird beim nächsten Öffnen des Dashboards gesetzt — ab dann vergleicht diese Box die tatsächlichen Kurse mit der Erwartung.</p>';
-  const ok=d.etf.filter(e=>e.ok);
-  const wahl=state.wzEtf&&ok.some(e=>e.isin===state.wzEtf)?state.wzEtf:'alle';
-  const idx=d.keys.indexOf(d.s);
-  const heuteI=Math.max(1,d.monate.indexOf(d.heuteK));
-  let grafik='';
-  if(wahl==='alle'&&d.s===d.heuteK){
-    grafik='<p class="hint" style="margin-top:12px">Der Verlauf der Abweichung erscheint ab dem nächsten Monat — bis dahin gibt es nur den Startpunkt. Einzelne ETF zeigen schon jetzt den Soll-Pfad.</p>';
-  }else if(wahl==='alle'){
-    const n=heuteI+1;
-    const serien=ok.map(e=>({name:e.t,werte:e.abwSerie.slice(0,n),farbe:e.farbe,gestrichelt:false}));
-    serien.push({name:'Soll (= 0)',werte:Array(n).fill(0),farbe:'#8a94a6',gestrichelt:true});
-    grafik=`<div class="ctitle" style="margin-top:12px">Abweichung vom Soll seit Start (Prozentpunkte)</div>
-      ${zcChart(serien,d.labels.slice(0,n),{h:180,einheit:'Pp.',luecken:true})}
-      <p class="hint" style="margin-top:4px">Über der Nulllinie: Kurs liegt über dem erwarteten Pfad, darunter: hinkt hinterher.</p>`;
-  }else{
-    const e=ok.find(x=>x.isin===wahl);
-    grafik=`<div class="ctitle" style="margin-top:12px">${e.t} · Kursentwicklung seit Start in %</div>
-      ${zcChart([{name:`Soll Ø ${wzVz(e.m)} %/Monat`,werte:e.soll,farbe:'#8a94a6',gestrichelt:true},{name:'Ist (Kurs)',werte:e.ist,farbe:e.farbe,gestrichelt:false}],d.labels,{h:180,einheit:'%',luecken:true})}
-      <p class="hint" style="margin-top:4px">Die gestrichelte Linie läuft bis ${wzLabel(d.monate[d.monate.length-1])} in die Zukunft — jeder neue Monatsmesspunkt setzt die Ist-Linie fort. Soll-Kurs nach 12 Monaten: ${zcEur(e.ziel12,2)} (Start ${zcEur(e.p0,2)}).</p>`;
-  }
-  const fehlt=d.etf.filter(e=>!e.ok).map(e=>e.t);
-  return`<div data-wz="1">
-    <p class="hint" style="margin-bottom:10px">Kurs gegen Kurs (ohne Ausschüttungen) — Erwartung laut ${WZ_QUELLE}. Start ${zcDatum(d.startTag)}, Stand ${zcDatum(heuteISO())}.</p>
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-      <button class="btn btn-gh" style="padding:6px 12px" ${idx>0?`onclick="wzSetze('wzStart','${d.keys[idx-1]}')"`:'disabled'} aria-label="Früherer Start">‹</button>
-      <div style="flex:1;text-align:center;font-size:13px">Startmonat <b>${wzLabel(d.s)}</b> <span style="color:var(--t3)">(${idx+1} von ${d.keys.length})</span></div>
-      <button class="btn btn-gh" style="padding:6px 12px" ${idx<d.keys.length-1?`onclick="wzSetze('wzStart','${d.keys[idx+1]}')"`:'disabled'} aria-label="Späterer Start">›</button>
-    </div>
-    <div class="hm-wrap"><table class="zc-tab2" style="min-width:700px"><thead><tr><th style="text-align:left">ETF</th><th>Soll Ø/Mon</th><th>Soll p. a.</th><th>Start</th><th>Kurs</th><th>Ist seit Start</th><th>Soll seit Start</th><th>Abweichung</th><th>Ist p. a.</th><th>Auf Bestand</th></tr></thead><tbody>
-    ${d.etf.map(e=>{const st=wzStatus(e.ok?e.abw:null);
-      return e.ok?`<tr><td style="text-align:left"><b style="color:${e.farbe}">${e.t}</b><br><span style="font-size:11px;color:${st.farbe}">${st.text}</span></td>
-        <td>${wzVz(e.m)} %</td><td>${wzVz(e.j,1)} %</td><td>${zcZahl(e.p0,2)}</td><td>${e.jetzt?zcZahl(e.jetzt.kurs,2):'—'}</td>
-        <td class="${e.istPct>=0?'zc-plus':'zc-minus'}">${wzVz(e.istPct)} %</td><td>${wzVz(e.sollPct)} %</td>
-        <td style="color:${st.farbe};font-weight:600">${wzVz(e.abw)} Pp.</td>
-        <td>${e.istJahr===null?'<span style="color:var(--t3);font-size:11px">ab 3 Mon.</span>':wzVz(e.istJahr,1)+' %'}</td>
-        <td class="${(e.diffEur||0)>=0?'zc-plus':'zc-minus'}">${e.stueck>0?wzVz(e.diffEur)+' €':'—'}</td></tr>`
-        :`<tr><td style="text-align:left"><b>${e.t}</b></td><td>${wzVz(e.m)} %</td><td>${wzVz(e.j,1)} %</td><td colspan="7" style="text-align:left;color:var(--t3)">kein Kurs im Startmonat — späteren Start wählen</td></tr>`;}).join('')}
-    </tbody></table></div>
-    <div class="ui-schalter" style="margin-top:14px;flex-wrap:wrap">
-      <button class="${wahl==='alle'?'on':''}" onclick="wzSetze('wzEtf','alle')">Alle</button>
-      ${ok.map(e=>`<button class="${wahl===e.isin?'on':''}" onclick="wzSetze('wzEtf','${e.isin}')">${e.t}</button>`).join('')}
-    </div>
-    ${grafik}
-    ${wzBalken(d)}
-    ${wzMatrix(d)}
-    <p class="hint" style="margin-top:10px">„Auf Bestand": was dein heutiger Bestand mehr (+) oder weniger (−) wert ist, als wenn der Kurs seit Start genau dem Soll gefolgt wäre. Ist p. a. erst ab drei Monaten Laufzeit — kürzere Zeiträume zeigen vor allem Marktschwankung. Rot ab ${WZ_SCHWELLE} Prozentpunkten unter Soll.${fehlt.length?' Ohne Kurs im Startmonat: '+fehlt.join(', ')+'.':''} XGSD steht nicht in der Tabelle und ist deshalb nicht enthalten.</p>
-  </div>`;
-}
-function wzKurzinfo(){
-  try{const d=wzDaten();if(!d)return'ab nächstem Messpunkt';
-    const ok=d.etf.filter(e=>e.ok&&e.abw!==null);if(!ok.length)return'';
-    const ueber=ok.filter(e=>e.abw>=0).length;
-    return ueber+' von '+ok.length+' über Soll';
-  }catch(e){return'';}
-}
-function wzSetze(k,v){
-  state[k]=v;saveState();
-  if(document.querySelector('#modal.open [data-wz]'))zeigeWzSollIst();else render();
-}
-function zeigeWzSollIst(){
-  zcModal(`<div class="modal-title">Wertentwicklung je ETF · Soll gegen Ist</div>${wzSollIstInhalt()}
-    <div class="btnrow"><button class="btn btn-gh" style="flex:1" onclick="closeModal()">Schließen</button></div>`,true);
-}
-
-// ===== v3.70 · DEPOT-ZUWACHS JE JAHR (SOLL GEGEN IST) =====
-// Erwartung fuer das ganze Depot, Berechnung vom 06.12.2026: Zielgewichte VDIV 28 · SPYD 20 · DXSA 20 · JEPQ 10 · VHYL 10
-// (88 %, auf 100 % hochgerechnet). Kurs = Werte seit Auflage aus der Tabelle (WZ_ERWARTUNG), Ausschuettungsrendite und
-// Gesamtrendite laut extraETF. Kurs und Gesamtrendite stammen aus verschiedenen Zeitraeumen — deshalb ist
-// Gesamt − Kurs (4,7 %) nicht genau die Ausschuettungsrendite (3,9 %).
-// Ist = gemessene Monatsrendite nach Modified Dietz aus den Messpunkten (verlaufM): Kurs ohne Ausschuettung (D = 0),
-// Gesamt mit den im Monat eingegangenen Ausschuettungen. Einzahlungen (Sparrate) sind herausgerechnet.
-const DZ_ERWARTUNG={kurs:5.4,rend:3.9,gesamt:10.1,
-  quelle:'Berechnung 06.12.2026 · Zielgewichte, 5 ETF auf 100 % hochgerechnet'};
-function dzMonat(p){return(Math.pow(1+p/100,1/12)-1)*100;}
-function dzSollAnteil(p,tage){return(Math.pow(1+p/100,tage/365.25)-1)*100;}
-
-function dzDaten(){
-  const v=state.verlaufM||{};const keys=Object.keys(v).sort();
-  if(!keys.length)return null;
-  const isins=new Set(zPos().map(p=>(p.isin||'').trim().toUpperCase()));
-  const heute=heuteISO(),heuteK=zcMonKey();
-  // Monatszeilen: Intervall vom Vormonats-Messpunkt bis zu diesem Messpunkt
-  const zeilen=[];
-  for(let i=1;i<keys.length;i++){
-    const a=v[keys[i-1]],b=v[keys[i]];
-    const t0=a.d||keys[i-1]+'-15',t1=keys[i]===heuteK?heute:(b.d||keys[i]+'-15');
-    const tage=Math.max(0,wzTage(t0,t1));
-    const f=(b.einstand||0)-(a.einstand||0),d=divEingangMonat(isins,keys[i]);
-    const basis=(a.wert||0)+f/2;
-    const rk=dietz(a.wert,b.wert,f,0),rg=dietz(a.wert,b.wert,f,d);
-    if(rk===null||rg===null)continue;
-    zeilen.push({k:keys[i],k0:keys[i-1],tage,f,d,basis,
-      kursEur:b.wert-a.wert-f,rk:rk*100,rg:rg*100,
-      sollK:dzSollAnteil(DZ_ERWARTUNG.kurs,tage),sollG:dzSollAnteil(DZ_ERWARTUNG.gesamt,tage)});
-  }
-  zeilen.forEach(z=>{z.sollKEur=z.basis*z.sollK/100;z.sollGEur=z.basis*z.sollG/100;});
-  // Kalenderjahre: Monatsrenditen verketten, Euro-Betraege summieren
-  const jahre={};
-  zeilen.forEach(z=>{const y=z.k.slice(0,4);const j=jahre[y]||(jahre[y]={y,n:0,tage:0,ik:1,ig:1,sk:1,sg:1,kursEur:0,divEur:0,sollKEur:0,sollGEur:0,einz:0,von:z.k0,bis:z.k});
-    j.n++;j.tage+=z.tage;j.ik*=1+z.rk/100;j.ig*=1+z.rg/100;j.sk*=1+z.sollK/100;j.sg*=1+z.sollG/100;
-    j.kursEur+=z.kursEur;j.divEur+=z.d;j.sollKEur+=z.sollKEur;j.sollGEur+=z.sollGEur;j.einz+=z.f;j.bis=z.k;});
-  const jl=Object.values(jahre).sort((a,b)=>a.y<b.y?-1:1).map(j=>({...j,
-    istK:(j.ik-1)*100,istG:(j.ig-1)*100,sollK:(j.sk-1)*100,sollG:(j.sg-1)*100,
-    voll:j.von===(+j.y-1)+'-12'&&j.bis.slice(5,7)==='12',
-    laufend:j.y===String(HEUTE_J)}));
-  // Kumuliert seit erstem Messpunkt, dazu Soll-Pfad bis Jahresende (mindestens 6 Monate voraus)
-  const ende=[(HEUTE_J)+'-12',wzMonPlus(heuteK,6)].sort().pop();
-  const monate=[];for(let i=0;i<=wzMonDiff(keys[0],ende);i++)monate.push(wzMonPlus(keys[0],i));
-  const start=v[keys[0]].d||keys[0]+'-15',tagNr=String(Math.min(28,+start.slice(8,10)||15)).padStart(2,'0');
-  let ck=1,cg=1;const istK={},istG={};istK[keys[0]]=0;istG[keys[0]]=0;
-  zeilen.forEach(z=>{ck*=1+z.rk/100;cg*=1+z.rg/100;istK[z.k]=(ck-1)*100;istG[z.k]=(cg-1)*100;});
-  const serie=m=>monate.map(k=>k in m?m[k]:null);
-  const sollPfad=p=>monate.map(k=>dzSollAnteil(p,Math.max(0,wzTage(start,k===heuteK?heute:k+'-'+tagNr))));
-  const letzt=zeilen.length?{istK:(ck-1)*100,istG:(cg-1)*100,tage:wzTage(start,zeilen[zeilen.length-1].k===heuteK?heute:(v[zeilen[zeilen.length-1].k].d||heute))}:null;
-  if(letzt){letzt.sollK=dzSollAnteil(DZ_ERWARTUNG.kurs,letzt.tage);letzt.sollG=dzSollAnteil(DZ_ERWARTUNG.gesamt,letzt.tage);}
-  return{keys,zeilen,jahre:jl,monate,labels:monate.map(wzLabel),istK:serie(istK),istG:serie(istG),
-    sollK:sollPfad(DZ_ERWARTUNG.kurs),sollG:sollPfad(DZ_ERWARTUNG.gesamt),start,letzt,wert:v[keys[keys.length-1]].wert};
-}
-
-function dzBalken(j){
-  const max=Math.max(1,...[j.istK,j.istG,j.sollK,j.sollG].map(Math.abs));
-  const zeile=(name,soll,ist)=>{const w=x=>Math.max(0.6,Math.min(50,Math.abs(x)/max*50));const gut=ist>=soll;
-    const b=(x,farbe)=>`<div style="position:relative;height:8px;margin:2px 0"><div style="position:absolute;top:0;height:8px;border-radius:3px;background:${farbe};${x>=0?'left:50%':'right:50%'};width:${w(x)}%"></div></div>`;
-    return`<div style="display:grid;grid-template-columns:62px 1fr 110px;gap:8px;align-items:center;padding:4px 0">
-      <span style="font-size:12px;color:var(--t2)">${name}</span>
-      <div style="position:relative">${b(soll,'var(--t3)')}${b(ist,gut?N.green:N.red)}<div style="position:absolute;left:50%;top:0;bottom:0;border-left:1px solid var(--b)"></div></div>
-      <div style="font-size:12px;text-align:right;font-variant-numeric:tabular-nums;color:var(--t2)">Soll ${wzVz(soll)} %<br><span style="color:${gut?N.green:N.red}">Ist ${wzVz(ist)} %</span></div></div>`;};
-  return zeile('Kurs',j.sollK,j.istK)+zeile('Gesamt',j.sollG,j.istG);
-}
-
-function dzInhalt(){
-  const d=dzDaten();
-  const E=DZ_ERWARTUNG;
-  const kopf=`<div class="hm-wrap"><table class="zc-tab2" style="min-width:330px"><thead><tr><th style="text-align:left">Erwartung</th><th style="white-space:nowrap">pro Jahr</th><th style="white-space:nowrap">Ø Monat</th></tr></thead><tbody>
-    <tr><td style="text-align:left">Reiner Kurszuwachs</td><td style="white-space:nowrap"><b>${wzVz(E.kurs,1)} %</b></td><td style="white-space:nowrap">${wzVz(dzMonat(E.kurs))} %</td></tr>
-    <tr><td style="text-align:left">Ausschüttungsrendite</td><td>${zcZahl(E.rend,1)} %</td><td>—</td></tr>
-    <tr><td style="text-align:left">Gesamtrendite inkl. Ausschüttungen</td><td style="white-space:nowrap"><b>${wzVz(E.gesamt,1)} %</b></td><td style="white-space:nowrap">${wzVz(dzMonat(E.gesamt))} %</td></tr>
-    </tbody></table></div>
-    <p class="hint" style="margin-top:4px">${E.quelle}. Die Sparrate ist nicht enthalten — Einzahlungen werden aus der gemessenen Rendite herausgerechnet.</p>`;
-  if(!d||!d.zeilen.length)return`<div data-dz="1">${kopf}<p class="hint" style="margin-top:10px">Die erste gemessene Monatsrendite erscheint, sobald zwei Monatsmesspunkte vorliegen${d?' (bisher: '+wzLabel(d.keys[0])+')':''}. Gemessen wird beim Öffnen des Dashboards.</p></div>`;
-  const L=d.letzt,abwK=L.istK-L.sollK,abwG=L.istG-L.sollG;
-  const lfd=d.jahre.find(j=>j.laufend)||d.jahre[d.jahre.length-1];
-  const kachel=(titel,ist,soll,abw)=>{const st=wzStatus(abw);
-    return`<div style="flex:1;min-width:140px;border:1px solid var(--b);border-radius:12px;padding:10px">
-      <div style="font-size:12px;color:var(--t3)">${titel}</div>
-      <div style="font-size:22px;font-weight:700;color:${ist>=0?N.green:N.red}">${wzVz(ist)} %</div>
-      <div style="font-size:12px;color:var(--t2)">Soll ${wzVz(soll)} % · <span style="color:${st.farbe};font-weight:600">${wzVz(abw)} Pp.</span></div></div>`;};
-  return`<div data-dz="1">
-    ${kopf}
-    <div class="ctitle" style="margin-top:14px">Seit ${zcDatum(d.start)} (${zcZahl(L.tage/WZ_MONAT_TAGE,1)} Monate)</div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">${kachel('Kurszuwachs',L.istK,L.sollK,abwK)}${kachel('Gesamt inkl. Ausschüttungen',L.istG,L.sollG,abwG)}</div>
-    <div class="ctitle" style="margin-top:14px">Kumuliert seit Start in %</div>
-    ${zcChart([
-      {name:`Soll Kurs ${wzVz(E.kurs,1)} % p. a.`,werte:d.sollK,farbe:'#8a94a6',gestrichelt:true},
-      {name:`Soll gesamt ${wzVz(E.gesamt,1)} % p. a.`,werte:d.sollG,farbe:'#c9a227',gestrichelt:true},
-      {name:'Ist Kurs',werte:d.istK,farbe:N.cyan,gestrichelt:false},
-      {name:'Ist gesamt',werte:d.istG,farbe:N.green,gestrichelt:false}],d.labels,{h:190,einheit:'%',luecken:true})}
-    <div class="ctitle" style="margin-top:14px">Jahr ${lfd.y}${lfd.voll?'':' · bisher '+wzLabel(lfd.von)+' – '+wzLabel(lfd.bis)}</div>
-    ${dzBalken(lfd)}
-    <div class="ctitle" style="margin-top:14px">Jahresübersicht</div>
-    <div class="hm-wrap"><table class="zc-tab2" style="min-width:680px;white-space:nowrap"><thead><tr><th style="text-align:left">Jahr</th><th>Kurs Ist</th><th>Kurs Soll</th><th>Gesamt Ist</th><th>Gesamt Soll</th><th>Kursgewinn €</th><th>Soll €</th><th>Ausschüttung €</th><th>Einzahlung €</th></tr></thead><tbody>
-    ${d.jahre.slice().reverse().map(j=>{const ck=j.istK>=j.sollK?'zc-plus':'zc-minus',cg=j.istG>=j.sollG?'zc-plus':'zc-minus';
-      return`<tr><td style="text-align:left"><b>${j.y}</b><br><span style="font-size:11px;color:var(--t3)">${j.voll?'ganzes Jahr':wzLabel(j.von)+' – '+wzLabel(j.bis)+(j.laufend?' · läuft':'')}</span></td>
-        <td class="${ck}">${wzVz(j.istK)} %</td><td>${wzVz(j.sollK)} %</td><td class="${cg}">${wzVz(j.istG)} %</td><td>${wzVz(j.sollG)} %</td>
-        <td class="${j.kursEur>=j.sollKEur?'zc-plus':'zc-minus'}">${wzVz(j.kursEur,0)} €</td><td>${wzVz(j.sollKEur,0)} €</td><td>${zcEur(j.divEur,0)}</td><td>${zcEur(j.einz,0)}</td></tr>`;}).join('')}
-    </tbody></table></div>
-    <div class="ctitle" style="margin-top:14px">Monate</div>
-    <div class="hm-wrap"><table class="zc-tab2" style="min-width:480px;white-space:nowrap"><thead><tr><th style="text-align:left">Monat</th><th>Kurs Ist</th><th>Soll</th><th>Gesamt Ist</th><th>Soll</th><th>Ausschüttung</th></tr></thead><tbody>
-    ${d.zeilen.slice().reverse().map(z=>`<tr><td style="text-align:left">${wzLabel(z.k)}${z.k===zcMonKey()?' <span style="font-size:11px;color:var(--t3)">bis heute</span>':''}</td>
-      <td class="${z.rk>=z.sollK?'zc-plus':'zc-minus'}">${wzVz(z.rk)} %</td><td>${wzVz(z.sollK)} %</td>
-      <td class="${z.rg>=z.sollG?'zc-plus':'zc-minus'}">${wzVz(z.rg)} %</td><td>${wzVz(z.sollG)} %</td><td>${zcEur(z.d,2)}</td></tr>`).join('')}
-    </tbody></table></div>
-    <p class="hint" style="margin-top:10px">Gemessen am ganzen Depot „${zcEsc((zielPf()||{}).name||'')}" inkl. XGSD und Altbeständen — die Erwartung stammt aus den fünf ETF und ist dafür eine Näherung. Rendite nach Modified Dietz: Einzahlungen zählen zur Hälfte und werden nicht als Zuwachs gewertet; Ausschüttungen fließen aufs Verrechnungskonto und zählen nur in „Gesamt". Laufende Jahre werden gegen das anteilige Soll verglichen. „Soll €" = erwarteter Kursgewinn auf das jeweils investierte Kapital. Rot ab ${WZ_SCHWELLE} Prozentpunkten unter Soll. Kurze Zeiträume zeigen vor allem Marktschwankung.</p>
-  </div>`;
-}
-function dzKurzinfo(){
-  try{const d=dzDaten();if(!d||!d.letzt)return'ab 2. Messpunkt';
-    const j=d.jahre.find(x=>x.laufend)||d.jahre[d.jahre.length-1];
-    return j.y+': Kurs '+wzVz(j.istK,1)+' % (Soll '+wzVz(j.sollK,1)+' %)';
-  }catch(e){return'';}
-}
-function zeigeDepotZuwachs(){
-  zcModal(`<div class="modal-title">Depot-Zuwachs je Jahr · Soll gegen Ist</div>${dzInhalt()}
-    <div class="btnrow"><button class="btn btn-gh" style="flex:1" onclick="closeModal()">Schließen</button></div>`,true);
-}
-
 // ---------- B2 · Kurse zum 1. Januar und exakte Vorabpauschale ----------
 function kursJan(y,isin){
   const e=(state.kursJan||{})[y];
@@ -7792,10 +7612,10 @@ function zcBefehle(){
   const b=[
     {t:'Dashboard',k:'1',a:'goTab(0)'},{t:'Portfolio',k:'2',a:'goTab(2)'},{t:'Sparplan',k:'3',a:'goTab(3)'},{t:'Einstellungen',k:'4',a:'goTab(4)'},
     {t:'Monatsroutine',k:'R',a:'zeigeRoutine()'},{t:'Kaufliste',k:'K',a:'zeigeKaufliste()'},{t:'Dividenden-Kalender',k:'D',a:'zeigeHeatmap()'},
-    {t:'Stresstest',k:'S',a:'zeigeStresstest()'},{t:'Wertentwicklung',k:'W',a:'zeigeWertentwicklung()'},{t:'ETF Soll/Ist',a:'zeigeWzSollIst()'},{t:'Depot-Zuwachs',a:'zeigeDepotZuwachs()'},{t:'Entnahmephase',k:'E',a:'zeigeEntnahme()'},
+    {t:'Stresstest',k:'S',a:'zeigeStresstest()'},{t:'Wertentwicklung',k:'W',a:'zeigeWertentwicklung()'},{t:'Entnahmephase',k:'E',a:'zeigeEntnahme()'},
     {t:'Steuerübersicht',a:'zeigeSteuer()'},{t:'Konsolidierung 2027',a:'zeigeKonsolidierung()'},{t:'Kurse laden',a:"_autoFetchDone=false;autoFetchAllPrices()"},
     {t:'Backup speichern',a:'doExport()'},{t:'Selbsttest',a:'zeigeSelbsttest()'},{t:'Design: automatisch',a:"setzeDesign('auto')"},
-    {t:'Design: dunkel',a:"setzeDesign('zc')"},{t:'Design: hell',a:"setzeDesign('zclight')"},{t:'Tastaturkürzel',k:'?',a:'zeigeKuerzel()'}
+    {t:'Design: dunkel',a:"setzeDesign('zc')"},{t:'Design: hell',a:"setzeDesign('zclight')"},{t:'Design: Cockpit',a:"setzeDesign('cockpit')"},{t:'Tastaturkürzel',k:'?',a:'zeigeKuerzel()'}
   ];
   (state.portfolios||[]).forEach((pf,i)=>{if(pf.enabled)b.push({t:'Portfolio: '+pf.name,a:`openPfFromDash(${i})`});});
   (state.portfolios||[]).forEach((pf,i)=>{if(pf.enabled)(pf.positions||[]).forEach((p,j)=>b.push({t:`ETF: ${stammTicker(p)||p.ticker} · ${p.name||''} (${pf.name})`,a:`state.tab=2;state.subIdx=${i};openETF(${j})`}));});
@@ -7877,14 +7697,6 @@ function selbsttestV364(add,sicher){
     return{ok:t.size<=1,info:[...t].join('/')+' %'};
   });
   sicher('Überschriften-Korrektur',()=>{const r=zcTitel('ZIELE · SOLL/IST · DIV ETF Depot');return{ok:r==='Ziele · Soll/Ist · DIV ETF Depot',info:r};});
-  // v3.69
-  sicher('ETF-Erwartung: Monat passt zu Jahr',()=>{const f=WZ_ERWARTUNG.filter(e=>Math.abs((Math.pow(1+e.m/100,12)-1)*100-e.j)>0.15);return{ok:!f.length,info:f.length?f.map(e=>e.t).join(', '):'5 ETF'};});
-  sicher('ETF Soll/Ist rechenbar',()=>{const d=wzDaten();if(!d)return{ok:true,info:'noch kein Messpunkt'};
-    const bad=d.etf.filter(e=>e.ok&&[e.istPct,e.sollPct,e.abw].some(x=>x===null||isNaN(x)));
-    const h=wzSollIstInhalt();return{ok:!bad.length&&!/NaN|Infinity|undefined/.test(h),info:d.etf.filter(e=>e.ok).length+' ETF ab '+wzLabel(d.s)};});
-  sicher('Depot-Erwartung passt zu Zielgewichten',()=>{const g={VDIV:28,SPYD:20,DXSA:20,JEPQ:10,VHYL:10};let s=0,w=0;WZ_ERWARTUNG.forEach(e=>{s+=g[e.t]*e.j;w+=g[e.t];});const k=s/w;return{ok:Math.abs(k-DZ_ERWARTUNG.kurs)<0.05,info:zcZahl(k,2)+' % Kurs p. a.'};});
-  sicher('Depot-Zuwachs rechenbar',()=>{const d=dzDaten();const h=dzInhalt();const bad=d&&d.zeilen.some(z=>[z.rk,z.rg,z.sollK,z.sollG].some(x=>isNaN(x)));return{ok:!bad&&!/NaN|Infinity|undefined/.test(h),info:d?d.zeilen.length+' Monate':'kein Messpunkt'};});
-  sicher('Diagramm mit Lücken',()=>{const h=zcChart([{name:'a',werte:[0,null,2,3]},{name:'b',werte:[null,null,null,null]}],['w','x','y','z'],{luecken:true,einheit:'%'});return{ok:!/NaN|Infinity/.test(h)&&h.includes('M0.00'),info:'ok'};});
 }
 
 // ===== EXPORT (v3.61) =====
@@ -7893,9 +7705,58 @@ function selbsttestV364(add,sicher){
 // Download-Link wurde zudem nach 2 s widerrufen, bevor Safari speichern konnte. Jetzt waehlt
 // man im Dialog selbst; jeder Weg laeuft direkt im Klick (Nutzergeste), sonst blockt iOS.
 let _export=null;
+// v3.70: Ziele fuer andere Werkzeuge (RG-4.0-Variante) mitgeben. Die Soll-Werte stehen im Code (SOLL),
+// nicht im state — ohne diesen Block kaemen sie in keinem Backup an. Der eigene Import ignoriert das Feld.
+function zielExportDaten(){
+  try{
+    let p=state.prog||{};try{p=progParam()||p;}catch(e){}
+    const pf=(typeof zielPf==='function'&&zielPf())||(state.portfolios||[]).find(x=>x.soll==='E3b-S')||null;
+    let prognose=null;
+    try{const a=zcAuswertung(zcSimulation(p));prognose=a?Math.round(a.monNetto*100)/100:null;}catch(e){}
+    const pj=(state.steuer&&state.steuer.pauschJahr)||{};
+    return{appVersion:APP_VERSION,stand:new Date().toISOString().slice(0,10),
+      depot:pf?pf.name:null,quelle:SOLL?SOLL.quelle:null,
+      sparrate:p.sparrate||null,sparEnde:p.sparEnde||null,
+      zielArt:p.ziel||'real',zielMonatNetto:zcZielWert(p),
+      sollDepotSparende:SOLL&&SOLL.szenarioA?SOLL.szenarioA.depot:null,
+      sollMonatNettoBericht:SOLL&&SOLL.szenarioA?SOLL.szenarioA.monat:null,
+      prognoseMonatNetto:prognose,
+      pauschbetrag:pj[new Date().getFullYear()]||null,
+      steuersatz:Math.round(STEUERSATZ*100000)/1000,
+      ausschuettung:ausschuettungExport()};
+  }catch(e){return null;}
+}
+// v3.71: Ausschuettungstermine je ISIN (laufendes und naechstes Jahr) mit Betrag je Anteil in EUR brutto,
+// berechnet wie der Kalender (divJeAnteil, auf die Termine eines Zahlmonats verteilt), plus Teilfreistellung.
+// Bei bereits vergangenen Ex-Tagen die Stueckzahl am Ex-Tag — so rechnet auch „Netto-Ausschuettung" im Dashboard.
+function ausschuettungExport(){
+  const out={},heute=heuteISO();
+  const reihen=[];const zp=(typeof zielPf==='function'&&zielPf())||null;
+  if(zp)(zp.positions||[]).forEach(p=>reihen.push(p));
+  (state.portfolios||[]).forEach(pf=>{if(pf!==zp)(pf.positions||[]).forEach(p=>reihen.push(p));});
+  reihen.forEach(pos=>{
+    const isin=(pos.isin||'').trim().toUpperCase();if(!isin||out[isin])return;
+    const st=stammTicker(pos),termine=[];
+    [HEUTE_J,HEUTE_J+1].forEach(y=>{
+      for(let m=0;m<12;m++){
+        const je=divJeAnteil(pos,y,m);if(!(je>0))continue;
+        const items=ausschuettungenZahlmonat(st,m+1,y);
+        if(!items.length){termine.push({pay:y+'-'+String(m+1).padStart(2,'0')+'-01',nurMonat:true,je:Math.round(je*1e6)/1e6});continue;}
+        const summe=items.reduce((a,x)=>a+x.betrag,0)||1;
+        items.forEach(x=>{
+          let stk=null;
+          try{if(x.ex&&x.ex<=heute&&posLots(pos).length)stk=(x.ex<TRACKING_START)?lotsAnfangsbestand(pos):lotsStueckVor(pos,x.ex);}catch(e){}
+          termine.push({ex:x.ex||null,pay:x.pay,je:Math.round(je*(x.betrag/summe)*1e6)/1e6,stk:stk==null?null:Math.round(stk*1e6)/1e6});
+        });
+      }
+    });
+    out[isin]={ticker:pos.ticker||st,tf:teilfreistellung(pos),termine};
+  });
+  return out;
+}
 function exportDaten(){
   const fn=`RebalGold-${new Date().toISOString().slice(0,10)}.json`;
-  return{fn,json:JSON.stringify(state,null,2)};
+  return{fn,json:JSON.stringify(Object.assign({},state,{zielExport:zielExportDaten()}),null,2)};
 }
 async function doExport(){
   _export=exportDaten();
