@@ -1113,8 +1113,9 @@ function klassenName(pos){
   return k===null?((pos&&pos.isin)||''):KLASSEN[k];
 }
 const KLASSEN=['Globale Aktien','Schwellenländer','Anleihen','Dividenden/Covered','Tagesgeld'];
-const APP_VERSION='3.72';
+const APP_VERSION='3.73';
 const APP_CHANGELOG=[
+  {v:'3.73',d:'2026-12-12',t:'Einlesen der Ausschuettungsdaten korrigiert: (1) Eingelesene Betraege gelten als EUR und werden bei USD-Fonds (ZPRG, JEQP, JGPI, SDIV, XYLU, USDV) nicht mehr ein zweites Mal mit dem Dollarkurs umgerechnet. (2) Zwei Zahlungen im selben Monat (SDIV Juli/Oktober, JPM Oktober) bleiben beide erhalten – Zuordnung ueber den Ex-Tag statt ueber den Zahlmonat. (3) Je gelieferter ISIN ersetzt das Einlesen standardmaessig alle Termine des Jahres; alte Stammdaten-Prognosen bleiben nicht mehr stehen (abschaltbar: Zusammenfuehren nach Ex-Tag). (4) Doppelte Ausschuettungen ueber den Jahreswechsel (gleicher Ex-Tag +/-3 Tage bereits im Nachbarjahr eingelesen) werden uebersprungen und gemeldet.'},
   {v:'3.72',d:'2026-12-12',t:'CSV-Import korrigiert: (1) Mehrere gleiche Kaeufe am selben Tag (gleiche ISIN und Stueckzahl) werden einzeln gezaehlt und nicht mehr zu einem zusammengefasst. (2) Rueckbuchungen von Ausschuettungen (negativer Betrag) heben die urspruengliche Zahlung auf, statt ignoriert zu werden. (3) Zwei Ausschuettungen derselben ISIN am selben Tag ueberschreiben sich nicht mehr, sondern werden addiert. (3b) JEPQ holt den Kurs ueber Xetra (JEQP.DE); Positionen ohne Kurs bekommen nach dem CSV-Import den letzten Kaufkurs. (4) Ausschuettungen von ISINs, die nur im Depot, aber nicht in der festen ISIN-Liste stehen (z. B. IEAC), gehen nicht mehr verloren. (5) Die Rueckfrage „Bitte pruefen“ betrifft nur noch Buchungen der letzten 120 Tage; bei Vollimporten loeste sie sonst Fehlalarme fuer alte Jahre aus.'},
   {v:'3.71',d:'2026-12-10',t:'zielExport im JSON-Backup erweitert: Steuersatz sowie je ISIN Teilfreistellung und Ausschuettungstermine (laufendes und naechstes Jahr, Betrag je Anteil in EUR brutto wie im Kalender, bei vergangenen Ex-Tagen mit Stueckzahl am Ex-Tag). Damit zeigt die RG-4.0-Variante Netto-Ausschuettung und naechste Zahlung wie das Dashboard. Sonst keine Aenderung.'},
   {v:'3.70',d:'2026-12-10',t:'JSON-Backup enthaelt zusaetzlich den Block zielExport: Sparrate, Sparende, Ziel netto im Monat (real/nominal), Soll-Depot zum Sparende und Soll-Ausschuettung laut E3b-S, aktuelle Prognose, Pauschbetrag des Jahres. Die Soll-Werte stehen im Code und waren bisher in keinem Backup enthalten; die RG-4.0-Variante liest sie beim Import. Der eigene Import ignoriert das Feld, sonst keine Aenderung.'},
@@ -1445,7 +1446,8 @@ function ausschuettungenOverride(ticker,jahr){
 // Alle Ausschuettungen eines Tickers fuer ein Jahr — echte Daten, sonst Fortschreibung aus 2026.
 function ausschuettungenJahr(ticker,jahr){
   const ov=ausschuettungenOverride(ticker,jahr);
-  if(ov)return ov.map(x=>({...x,status:x.status||'nachgetragen'}));
+  // v3.73: Eingelesene Echtdaten sind EUR je Anteil (w:'EUR') – keine Fremdwaehrungsumrechnung mehr
+  if(ov)return ov.map(x=>({...x,w:x.w||'EUR',status:x.status||'nachgetragen'}));
   const c=AUSSCHUETTUNGEN_2026[ticker];
   if(!c)return[];
   if(jahr===2026)return c.items;
@@ -1593,7 +1595,8 @@ function divJeAnteil(pos,jahr,mIdx){
     return(Array.isArray(arr)&&arr.some(v=>v>0))?(arr[mIdx]||0):0;
   }
   const fx=fxKurs(fondsWaehrung(st));
-  const roh=items.reduce((a,x)=>a+x.betrag,0)*fx;
+  // v3.73: nur Stammdaten/Fortschreibung stehen in Fondswaehrung; eingelesene Termine sind bereits EUR
+  const roh=items.reduce((a,x)=>a+x.betrag*(x.w==='EUR'?1:fx),0);
   const fortgeschrieben=items.every(x=>x.status==='fortgeschrieben');
   if(!fortgeschrieben)return roh;
   // v3.60: Sind fuer dieses Jahr Werte in „Dividenden je Stueck" gepflegt (Prognose 2027-2041),
@@ -4358,9 +4361,10 @@ function openDatenImport(){
   const m=document.getElementById('modal');
   m.innerHTML=`<div class="modal-box">
     <div class="modal-title">Ausschüttungsdaten ${j} einlesen</div>
-    <p class="hint" style="margin-bottom:8px">JSON aus der Recherche hier einfügen — beide Blöcke werden erkannt: Ausschüttungstermine (Liste je ISIN) und Fondszusammensetzung (Objekt mit regionen/sektoren). Bestehende Daten für ${j} werden ersetzt, andere Jahre bleiben unberührt.</p>
+    <p class="hint" style="margin-bottom:8px">JSON aus der Recherche hier einfügen — beide Blöcke werden erkannt: Ausschüttungstermine (Liste je ISIN) und Fondszusammensetzung (Objekt mit regionen/sektoren). Beträge gelten als EUR je Anteil. Für jede gelieferte ISIN werden die Termine des gewählten Jahres ersetzt; nicht gelieferte ISIN und andere Jahre bleiben unberührt. Doppelte Ausschüttungen über den Jahreswechsel werden übersprungen.</p>
     <textarea id="imp_json" style="width:100%;height:220px;background:var(--bg2);color:var(--t);border:1px solid var(--b);border-radius:8px;padding:10px;font-size:12px;font-family:monospace" placeholder='{"LU0292095535":[{"ex":"2027-02-17","pay":"2027-03-04","betrag":0.16,"status":"bestaetigt"}]}'></textarea>
     <div class="field" style="margin-top:8px"><label>Jahr</label><input type="text" inputmode="numeric" id="imp_jahr" value="${j}"/></div>
+    <label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:13px;color:var(--t2)"><input type="checkbox" id="imp_ersetzen" checked/> Je ISIN alle Termine des Jahres ersetzen (aus: nach Ex-Tag zusammenführen)</label>
     <div class="btnrow">
       <button class="btn btn-g" style="flex:1" onclick="importDaten()">Einlesen</button>
       <button class="btn btn-gh" onclick="closeModal()">Abbrechen</button>
@@ -4400,24 +4404,26 @@ function importDaten(){
   if(!n&&!details){showToast('Keine gültigen Einträge gefunden');return;}
   if(!n&&details){saveState();render();showToast(details+' Fondszusammensetzungen übernommen');closeModal();return;}
   if(!state.ausschuettungen)state.ausschuettungen={};
-  // Zusammenfuehren: je ISIN werden nur die gelieferten Termine ersetzt (Schluessel = Ex-Tag);
-  // bereits erfasste Termine und andere ISIN bleiben erhalten. Ein Teilimport loescht nichts mehr.
+  // v3.73: Zuordnung ueber den Ex-Tag statt ueber den Zahlmonat – zwei Zahlungen im selben Monat
+  // (SDIV Juli/Oktober, JPM Oktober) gingen vorher verloren. Standard: je gelieferter ISIN werden alle
+  // Termine des Jahres ersetzt, damit keine alten Stammdaten-Prognosen (Fondswaehrung!) stehen bleiben.
+  const ersetzen=!document.getElementById('imp_ersetzen')||document.getElementById('imp_ersetzen').checked;
+  const tageAbstand=(a,b)=>Math.abs((new Date(a+'T12:00:00')-new Date(b+'T12:00:00'))/864e5);
   const bestehend=state.ausschuettungen[jahr]||{};
+  let doppelt=0;const doppeltInfo=[];
   Object.entries(sauber).forEach(([isin,neu])=>{
-    // Ausgangsbasis: bereits nachgetragene Termine, sonst die aktuell geltenden Stammdaten/Fortschreibung des ETF.
-    // So bleiben die nicht gelieferten Quartale erhalten (Fortschreibung inkl. Wachstum), statt zu verschwinden.
-    let basis=bestehend[isin];
-    if(!basis||!basis.length){
-      const tk=ISIN_TICKER[isin]||'';
-      const p0=(positionenMitIsin(isin)[0]||{}).pos;
-      basis=ausschuettungenJahr(tk,jahr).map(x=>({ex:x.ex,pay:x.pay,
-        betrag:x.status==='fortgeschrieben'&&p0?x.betrag*Math.pow(1+divWachstum(p0)/100,jahr-2026):x.betrag,
-        status:'prognose'}));
-    }
-    // Schluessel = Zahlmonat: ein gelieferter Termin ersetzt den Prognosetermin desselben Monats
-    const map={};basis.forEach(x=>{map[x.pay.slice(0,7)]=x;});
-    neu.forEach(x=>{map[x.pay.slice(0,7)]=x;});
-    bestehend[isin]=Object.values(map).sort((a,b)=>a.pay<b.pay?-1:1);
+    // Doppelte Ausschuettung ueber den Jahreswechsel: gleicher Ex-Tag (+/-3 Tage) ist im Vor- oder
+    // Folgejahr bereits eingelesen (z. B. JPM Ex 10.12.2026 mit Zahltag 30.12.2026 UND 08.01.2027)
+    const nachbarn=[jahr-1,jahr+1].flatMap(y=>((state.ausschuettungen[y]||{})[isin])||[]);
+    const eindeutig=neu.filter(x=>{
+      const dup=nachbarn.find(z=>z&&z.ex&&tageAbstand(z.ex,x.ex)<=3);
+      if(dup){doppelt++;doppeltInfo.push((ISIN_TICKER[isin]||isin)+' Ex '+x.ex.split('-').reverse().join('.'));return false;}
+      return true;
+    });
+    n-=neu.length-eindeutig.length;
+    if(!eindeutig.length)return;
+    const basis=ersetzen?[]:(bestehend[isin]||[]).filter(z=>!eindeutig.some(x=>tageAbstand(z.ex,x.ex)<=3));
+    bestehend[isin]=basis.concat(eindeutig).sort((a,b)=>a.pay<b.pay?-1:a.pay>b.pay?1:(a.ex<b.ex?-1:1));
   });
   state.ausschuettungen[jahr]=bestehend;
   // Erinnerung nur dann erledigt, wenn jeder ETF mit Ausschuettungsstammdaten Daten fuer das Jahr hat
@@ -4426,6 +4432,7 @@ function importDaten(){
   if(vollstaendig)state.datenCheckQuittiert=jahr;
   closeModal();render();
   if(verworfen)showToast(verworfen+' Zahltag(e) außerhalb von '+jahr+' verworfen');
+  if(doppelt)setTimeout(()=>showToast(doppelt+' doppelte Ausschüttung(en) übersprungen: '+doppeltInfo.join(', ')),5200);
   if(!vollstaendig)setTimeout(()=>showToast('Teilimport: Erinnerung bleibt, bis alle ETF Daten für '+jahr+' haben'),2600);
   showToast(n+' Ausschüttungen für '+jahr+' übernommen'+(details?' · '+details+' Fondszusammensetzungen':'')+(unbekannt.length?' · unbekannte ISIN übersprungen: '+unbekannt.join(', '):''));
 }
@@ -4638,7 +4645,7 @@ const PROMPTS=[
   {id:'jahr',  titel:'Jahresprüfung Depot',        info:'Gewichtung, Überschneidungen und ETF-Alternativen prüfen lassen', fn:()=>jahresCheckPrompt(),
     erkl:`<b>Wann:</b> Der Hinweis im Dashboard erscheint im Dezember (einmal je Jahr). Der Prompt lässt sich jederzeit hier öffnen.<br><b>Wozu:</b> Claude soll dein Depot kritisch prüfen: Gewichtung, Überschneidungen zwischen den ETF, Alternativen und ob Covered Call in dieser Gewichtung sinnvoll ist. Er verlangt Widerspruch statt Bestätigung.<br><b>Was mitgeschickt wird:</b> Depotwert, Sparrate, Ausschüttung und Rendite des Jahres sowie je Position ISIN, Wert, Ist- und Ziel-Prozent, TER, Ausschüttung je Anteil und Status. Fonds werden nur über die ISIN identifiziert, keine Namen oder Kürzel.<br><b>Was zurückkommt:</b> Fondsbestätigung je ISIN, die gravierendsten Befunde, je ETF eine Vergleichstabelle mit deinem Bestand und höchstens zwei Alternativen (29 Kennzahlen, gleicher Zeitraum, in EUR, ohne Wiederanlage, normiert auf 10.000 €) und eine priorisierte Liste mit Handlungsoptionen samt Gegenargument.<br><b>Danach:</b> Antwort kopieren und mit „Ergebnis speichern“ ablegen. Der Prompt wird beim Öffnen automatisch im Jahresprüfungs-Archiv gespeichert. Im Folgejahr erscheint die Kontrollprüfung.<br><b>Wichtig:</b> Nichts wird automatisch geändert. Ein Verkauf bestehender Positionen löst Abgeltungsteuer aus, darum trennt der Prompt „Sparraten umlenken“ von „Position verkaufen“. Zahlen von Claude vor einer Umschichtung selbst gegenprüfen.`},
   {id:'daten', titel:'Ausschüttungstermine holen', info:'Ex-Tage, Zahltage und Beträge für ein Jahr recherchieren, Rückgabe als JSON', fn:()=>datenCheckPrompt(),
-    erkl:`<b>Wann:</b> Der Hinweis im Dashboard erscheint im Januar ab 2027, solange das Jahr noch mit fortgeschriebenen Werten rechnet. Der Prompt lässt sich jederzeit hier öffnen.<br><b>Wozu:</b> Bis echte Daten vorliegen, schreibt das Tool die Termine und Beträge aus 2026 fort. Dividendenkalender, Ex-Datum-Log und Prognose beruhen dann auf Schätzungen. Der Prompt holt die tatsächlichen Ex-Tage, Zahltage und Beträge.<br><b>Was mitgeschickt wird:</b> nur die ISINs der sieben ETF mit Ausschüttungsstammdaten und ein Beispiel im erwarteten Format.<br><b>Was zurückkommt:</b> als Text die Fondsbestätigung und Änderungen (TER, Index, Domizil, Fusion, neue ISIN, Steuer). Dazu zwei JSON-Blöcke: die Ausschüttungen je ISIN (Ex, Zahltag, Betrag, Status) und die Fondszusammensetzung (Regionen, Sektoren, Replikation, Stichtag) für die Streuungs-Karte.<br><b>Danach:</b> unter Einstellungen „Einlesen“ öffnen (oder im Dashboard-Hinweis „Einlesen“), das JSON einfügen, Jahr prüfen, einlesen.<br><b>Wichtig:</b> Das Einlesen ersetzt alle Ausschüttungen des gewählten Jahres. Fehlt im JSON eine ISIN, verliert sie ihre Einträge für dieses Jahr. Vor dem Einlesen die Vollständigkeit prüfen. Eine Vorschau gibt es nicht, nur eine Meldung danach. Unbekannte ISINs werden übersprungen.`},
+    erkl:`<b>Wann:</b> Der Hinweis im Dashboard erscheint im Januar ab 2027, solange das Jahr noch mit fortgeschriebenen Werten rechnet. Der Prompt lässt sich jederzeit hier öffnen.<br><b>Wozu:</b> Bis echte Daten vorliegen, schreibt das Tool die Termine und Beträge aus 2026 fort. Dividendenkalender, Ex-Datum-Log und Prognose beruhen dann auf Schätzungen. Der Prompt holt die tatsächlichen Ex-Tage, Zahltage und Beträge.<br><b>Was mitgeschickt wird:</b> nur die ISINs der sieben ETF mit Ausschüttungsstammdaten und ein Beispiel im erwarteten Format.<br><b>Was zurückkommt:</b> als Text die Fondsbestätigung und Änderungen (TER, Index, Domizil, Fusion, neue ISIN, Steuer). Dazu zwei JSON-Blöcke: die Ausschüttungen je ISIN (Ex, Zahltag, Betrag, Status) und die Fondszusammensetzung (Regionen, Sektoren, Replikation, Stichtag) für die Streuungs-Karte.<br><b>Danach:</b> unter Einstellungen „Einlesen“ öffnen (oder im Dashboard-Hinweis „Einlesen“), das JSON einfügen, Jahr prüfen, einlesen.<br><b>Wichtig:</b> Beträge gelten als EUR je Anteil. Je gelieferter ISIN werden die Termine des gewählten Jahres ersetzt (abschaltbar), nicht gelieferte ISIN bleiben unverändert. Doppelte Ausschüttungen über den Jahreswechsel werden übersprungen. Erst das frühere Jahr einlesen, dann das spätere. Eine Vorschau gibt es nicht, nur eine Meldung danach. Unbekannte ISINs werden übersprungen.`},
   {id:'kauf',  titel:'Beleg → Käufe',              info:'Wertpapierabrechnung in das Importformat umwandeln (nur nötig ohne CSV-Export)', fn:()=>belegPrompt('kauf')},
   {id:'div',   titel:'Beleg → Ausschüttungen',     info:'Kontoauszug in das Importformat umwandeln (nur nötig ohne CSV-Export)', fn:()=>belegPrompt('div')}
 ];
@@ -7024,7 +7031,9 @@ function konsRueckgaengig(){
 }
 
 // ---------- T2 · Neu in dieser Version ----------
-const NEU_IN={v:'3.72',punkte:[
+const NEU_IN={v:'3.73',punkte:[
+  'Ausschüttungsdaten einlesen: Beträge gelten als EUR (keine doppelte Dollar-Umrechnung mehr), zwei Zahlungen im selben Monat bleiben erhalten, alte Prognosen werden je ISIN ersetzt und Doppelungen über den Jahreswechsel übersprungen.',
+  '— aus v3.72: —',
   'CSV-Import: gleiche Käufe am selben Tag gehen nicht mehr verloren, Rückbuchungen von Ausschüttungen werden verrechnet, und zwei Ausschüttungen am selben Tag überschreiben sich nicht mehr.',
   'JEPQ: Kursabruf über das Xetra-Symbol JEQP.DE; Positionen ohne Kurs erhalten nach dem CSV-Import den letzten Kaufkurs.',
   'Ausschüttungen von ISINs ohne Eintrag in der festen Liste (z. B. IEAC) werden jetzt übernommen.',
