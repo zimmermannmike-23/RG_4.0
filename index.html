@@ -1115,7 +1115,7 @@ function klassenName(pos){
 const KLASSEN=['Globale Aktien','Schwellenländer','Anleihen','Dividenden/Covered','Tagesgeld'];
 const APP_VERSION='3.72';
 const APP_CHANGELOG=[
-  {v:'3.72',d:'2026-12-12',t:'CSV-Import korrigiert: (1) Mehrere gleiche Kaeufe am selben Tag (gleiche ISIN und Stueckzahl) werden einzeln gezaehlt und nicht mehr zu einem zusammengefasst. (2) Rueckbuchungen von Ausschuettungen (negativer Betrag) heben die urspruengliche Zahlung auf, statt ignoriert zu werden. (3) Zwei Ausschuettungen derselben ISIN am selben Tag ueberschreiben sich nicht mehr, sondern werden addiert.'},
+  {v:'3.72',d:'2026-12-12',t:'CSV-Import korrigiert: (1) Mehrere gleiche Kaeufe am selben Tag (gleiche ISIN und Stueckzahl) werden einzeln gezaehlt und nicht mehr zu einem zusammengefasst. (2) Rueckbuchungen von Ausschuettungen (negativer Betrag) heben die urspruengliche Zahlung auf, statt ignoriert zu werden. (3) Zwei Ausschuettungen derselben ISIN am selben Tag ueberschreiben sich nicht mehr, sondern werden addiert. (3b) JEPQ holt den Kurs ueber Xetra (JEQP.DE); Positionen ohne Kurs bekommen nach dem CSV-Import den letzten Kaufkurs. (4) Ausschuettungen von ISINs, die nur im Depot, aber nicht in der festen ISIN-Liste stehen (z. B. IEAC), gehen nicht mehr verloren. (5) Die Rueckfrage „Bitte pruefen“ betrifft nur noch Buchungen der letzten 120 Tage; bei Vollimporten loeste sie sonst Fehlalarme fuer alte Jahre aus.'},
   {v:'3.71',d:'2026-12-10',t:'zielExport im JSON-Backup erweitert: Steuersatz sowie je ISIN Teilfreistellung und Ausschuettungstermine (laufendes und naechstes Jahr, Betrag je Anteil in EUR brutto wie im Kalender, bei vergangenen Ex-Tagen mit Stueckzahl am Ex-Tag). Damit zeigt die RG-4.0-Variante Netto-Ausschuettung und naechste Zahlung wie das Dashboard. Sonst keine Aenderung.'},
   {v:'3.70',d:'2026-12-10',t:'JSON-Backup enthaelt zusaetzlich den Block zielExport: Sparrate, Sparende, Ziel netto im Monat (real/nominal), Soll-Depot zum Sparende und Soll-Ausschuettung laut E3b-S, aktuelle Prognose, Pauschbetrag des Jahres. Die Soll-Werte stehen im Code und waren bisher in keinem Backup enthalten; die RG-4.0-Variante liest sie beim Import. Der eigene Import ignoriert das Feld, sonst keine Aenderung.'},
   {v:'3.69',d:'2026-12-10',t:'Neues Erscheinungsbild „Cockpit" (Einstellungen → Erscheinungsbild, vierte Option neben Auto, Dunkel, Hell). Uebernimmt die Optik der neugestalteten RG-4.0-Variante (Depot-Cockpit): heller Verlaufsgrund, weisse Karten mit weichem Schatten und Radius 24–32 px, Verlaufskarte fuer „Heute", schwarz umrandete Karte „Naechste Aktion", schwarze Pillen-Knoepfe, schwebende Pillen-Navigation auf iPhone/iPad, Seitenleiste im selben Stil auf dem Mac. Umgesetzt als eigenes Theme theme-cockpit auf Basis der hellen ZC-Tokens; reine CSS-Aenderung plus Auswahlknopf — keine Aenderung an Daten, Speicherformat oder Rechnungen. Die Funktionen der Vorlage (leerer Start, Export) wurden bewusst nicht uebernommen, da RebalGold sie bereits hat.'},
@@ -3912,17 +3912,28 @@ function csvUebersicht(){
          portfolios,unbekannt:unbek,spiegel:spiegelIsins};
 }
 // Ein Knopf fuer den Monatsablauf: neue Kaeufe ergaenzen und Ausschuettungen uebernehmen
+// Positionen ohne Kurs bekommen den letzten Kaufkurs aus der CSV, bis ein Kursabruf einen besseren liefert
+function kursLueckenFuellen(){
+  let n=0;const letzt={};
+  parseTransaktionsCSV(CSV_INHALT).forEach(x=>{if(x.typ==='kauf'&&x.b>0&&(!letzt[x.isin]||x.datum>=letzt[x.isin].d))letzt[x.isin]={d:x.datum,k:x.b};});
+  state.portfolios.forEach(pf=>pf.positions.forEach(pos=>{
+    const i=(pos.isin||'').trim().toUpperCase();
+    if(!(pos.kurs>0)&&letzt[i]&&pos.stueck>0){pos.kurs=letzt[i].k;n++;}
+  }));
+  if(n)showToast(`${n} Position(en) ohne Kurs: letzter Kaufkurs aus der CSV eingesetzt`);
+  return n;
+}
 function csvAktualisieren(){return plausiTor(CSV_INHALT,csvAktualisierenRoh);}
 function csvAktualisierenRoh(){
   if(!CSV_INHALT){showToast('Erst eine CSV-Datei auswählen');return;}
   const merk=gsQuelle;gsQuelle=CSV_INHALT;
-  try{importKaeufe();importDividenden();syncIsinBestaende();const k=syncIsinKurse();if(k)showToast(`${k} abweichende Kurse gespiegelter Positionen angeglichen`);}finally{gsQuelle=merk;}
+  try{importKaeufe();importDividenden();syncIsinBestaende();kursLueckenFuellen();const k=syncIsinKurse();if(k)showToast(`${k} abweichende Kurse gespiegelter Positionen angeglichen`);}finally{gsQuelle=merk;}
 }
 function csvNeuAufbauen(){return plausiTor(CSV_INHALT,csvNeuAufbauenRoh);}
 function csvNeuAufbauenRoh(){
   if(!CSV_INHALT){showToast('Erst eine CSV-Datei auswählen');return;}
   const merk=gsQuelle;gsQuelle=CSV_INHALT;
-  try{importVollhistorie();importDividenden();syncIsinBestaende();syncIsinKurse();}finally{gsQuelle=merk;}
+  try{importVollhistorie();importDividenden();syncIsinBestaende();kursLueckenFuellen();syncIsinKurse();}finally{gsQuelle=merk;}
 }
 
 // --- Vollimport der Kaufhistorie ---
@@ -4048,10 +4059,10 @@ function importDividenden(){
   const r=alle.filter(x=>x.istDividende);
   if(!r.length){showToast('Keine Ausschüttungen enthalten — für Käufe die obere Box nutzen');return;}
   if(!state.erhalteneDivs)state.erhalteneDivs={};
-  let n=0,unbekannt=[];const imStapel={};
+  let n=0,unbekannt=[];const imStapel={};const regDiv=isinRegister();
   r.forEach(x=>{
     if(_plausiSkip.has(plausiKey(x)))return;
-    if(!ISIN_TICKER[x.isin]){if(!unbekannt.includes(x.isin))unbekannt.push(x.isin);return;}
+    if(!ISIN_TICKER[x.isin]&&!isinBekannt(x.isin,regDiv)){if(!unbekannt.includes(x.isin))unbekannt.push(x.isin);return;}
     if(!(x.a>0))return;
     const jahr=+x.datum.slice(0,4);
     if(!state.erhalteneDivs[jahr])state.erhalteneDivs[jahr]={};
@@ -5644,7 +5655,10 @@ async function _searchYahoo(q){
 }
 
 // Kurs für eine Position: Ticker → ISIN-Suche → WKN-Suche → WKN+Suffix
+const YAHOO_SYMBOL={'IE000U9J8HX9':'JEQP.DE'};   // Xetra-Kuerzel; das App-Kuerzel JEPQ gehoert bei Yahoo zu einem anderen Wertpapier
 async function fetchPriceForPos(pos){
+  const ys=YAHOO_SYMBOL[(pos.isin||'').trim().toUpperCase()];
+  if(ys){const r=await _fetchYahoo(ys);if(r)return{...r,symbol:pos.ticker||ys};}
   if(pos.ticker){const r=await _fetchYahoo(pos.ticker);if(r)return r;}
   if(pos.isin){const s=await _searchYahoo(pos.isin);if(s){const r=await _fetchYahoo(s);if(r)return{...r,symbol:s};}}
   if(pos.wkn){const s=await _searchYahoo(pos.wkn);if(s){const r=await _fetchYahoo(s);if(r)return{...r,symbol:s};}}
@@ -7012,6 +7026,9 @@ function konsRueckgaengig(){
 // ---------- T2 · Neu in dieser Version ----------
 const NEU_IN={v:'3.72',punkte:[
   'CSV-Import: gleiche Käufe am selben Tag gehen nicht mehr verloren, Rückbuchungen von Ausschüttungen werden verrechnet, und zwei Ausschüttungen am selben Tag überschreiben sich nicht mehr.',
+  'JEPQ: Kursabruf über das Xetra-Symbol JEQP.DE; Positionen ohne Kurs erhalten nach dem CSV-Import den letzten Kaufkurs.',
+  'Ausschüttungen von ISINs ohne Eintrag in der festen Liste (z. B. IEAC) werden jetzt übernommen.',
+  'Die Rückfrage „Bitte prüfen“ erscheint nur noch für Buchungen der letzten 120 Tage, nicht mehr für alte Jahre.',
   '— aus v3.71: —',
   'Das JSON-Backup enthält zusätzlich Ausschüttungstermine, Teilfreistellung und Steuersatz – für die Box „Heute“ in der RG-4.0-Variante.',
   'Das JSON-Backup enthält jetzt auch deine Ziele (Soll E3b-S, Sparende, Ziel netto im Monat) – für den Import in die RG-4.0-Variante.',
@@ -7508,6 +7525,7 @@ function plausiPruefen(r){
   const f=[];const heute=new Date();
   (r||[]).forEach(x=>{
     const tr=positionenMitIsin(x.isin);if(!tr.length)return;
+    if((heute-new Date(x.datum))/86400000>120)return;   // nur junge Buchungen pruefen: bei Vollimporten waeren alte Jahre sonst Fehlalarme
     const pos=tr[0].pos,tk=stammTicker(pos)||pos.ticker;
     if(x.istDividende){
       const y=+x.datum.slice(0,4),m=+x.datum.slice(5,7)-1;
