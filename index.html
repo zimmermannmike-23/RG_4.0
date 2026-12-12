@@ -1113,8 +1113,9 @@ function klassenName(pos){
   return k===null?((pos&&pos.isin)||''):KLASSEN[k];
 }
 const KLASSEN=['Globale Aktien','Schwellenländer','Anleihen','Dividenden/Covered','Tagesgeld'];
-const APP_VERSION='3.73';
+const APP_VERSION='3.74';
 const APP_CHANGELOG=[
+  {v:'3.74',d:'2026-12-12',t:'Ausschuettungsdaten lassen sich jederzeit einlesen: fester Knopf „Ausschüttungen einlesen" unter Einstellungen → CSV-Import (neben „Prompts") und im Prompt-Fenster beim Eintrag „Ausschüttungstermine holen". Bisher erschien der Knopf nur im Januar im Dashboard-Hinweis.'},
   {v:'3.73',d:'2026-12-12',t:'Einlesen der Ausschuettungsdaten korrigiert: (1) Eingelesene Betraege gelten als EUR und werden bei USD-Fonds (ZPRG, JEQP, JGPI, SDIV, XYLU, USDV) nicht mehr ein zweites Mal mit dem Dollarkurs umgerechnet. (2) Zwei Zahlungen im selben Monat (SDIV Juli/Oktober, JPM Oktober) bleiben beide erhalten – Zuordnung ueber den Ex-Tag statt ueber den Zahlmonat. (3) Je gelieferter ISIN ersetzt das Einlesen standardmaessig alle Termine des Jahres; alte Stammdaten-Prognosen bleiben nicht mehr stehen (abschaltbar: Zusammenfuehren nach Ex-Tag). (4) Doppelte Ausschuettungen ueber den Jahreswechsel (gleicher Ex-Tag +/-3 Tage bereits im Nachbarjahr eingelesen) werden uebersprungen und gemeldet.'},
   {v:'3.72',d:'2026-12-12',t:'CSV-Import korrigiert: (1) Mehrere gleiche Kaeufe am selben Tag (gleiche ISIN und Stueckzahl) werden einzeln gezaehlt und nicht mehr zu einem zusammengefasst. (2) Rueckbuchungen von Ausschuettungen (negativer Betrag) heben die urspruengliche Zahlung auf, statt ignoriert zu werden. (3) Zwei Ausschuettungen derselben ISIN am selben Tag ueberschreiben sich nicht mehr, sondern werden addiert. (3b) JEPQ holt den Kurs ueber Xetra (JEQP.DE); Positionen ohne Kurs bekommen nach dem CSV-Import den letzten Kaufkurs. (4) Ausschuettungen von ISINs, die nur im Depot, aber nicht in der festen ISIN-Liste stehen (z. B. IEAC), gehen nicht mehr verloren. (5) Die Rueckfrage „Bitte pruefen“ betrifft nur noch Buchungen der letzten 120 Tage; bei Vollimporten loeste sie sonst Fehlalarme fuer alte Jahre aus.'},
   {v:'3.71',d:'2026-12-10',t:'zielExport im JSON-Backup erweitert: Steuersatz sowie je ISIN Teilfreistellung und Ausschuettungstermine (laufendes und naechstes Jahr, Betrag je Anteil in EUR brutto wie im Kalender, bei vergangenen Ex-Tagen mit Stueckzahl am Ex-Tag). Damit zeigt die RG-4.0-Variante Netto-Ausschuettung und naechste Zahlung wie das Dashboard. Sonst keine Aenderung.'},
@@ -4662,6 +4663,7 @@ function openPromptWahl(){
           <button class="yp-btn" style="padding:3px 10px;font-size:11px" onclick="promptKopieren('${x.id}')">Kopieren</button>
           <button class="yp-btn" style="padding:3px 10px;font-size:11px" onclick="promptAnsehen('${x.id}')">Ansehen</button>
           ${x.id==='jahr'?`<button class="yp-btn" style="padding:3px 10px;font-size:11px;color:${N.green}" onclick="openErgebnisModal(${new Date().getFullYear()})">Ergebnis speichern</button>`:''}
+          ${x.id==='daten'?`<button class="yp-btn" style="padding:3px 10px;font-size:11px;color:${N.green}" onclick="closeModal();openDatenImport()">Einlesen</button>`:''}
         </span>
       </div>
       <div style="font-size:11px;color:var(--t3);margin-top:3px">${x.info}</div>
@@ -5262,6 +5264,9 @@ function screenSettings(){
         <button class="btn btn-g" style="flex:1" onclick="manuellUebernehmen()">Übernehmen</button>
         <button class="btn btn-c" onclick="zeigeDivAbgleich()">Abgleich</button>
         <button class="btn btn-c" onclick="openPromptWahl()">Prompts</button>
+      </div>
+      <div class="btnrow" style="margin-top:8px">
+        <button class="btn btn-g" style="flex:1" onclick="openDatenImport()">Ausschüttungen einlesen</button>
       </div>
     </div>
 
@@ -7031,7 +7036,9 @@ function konsRueckgaengig(){
 }
 
 // ---------- T2 · Neu in dieser Version ----------
-const NEU_IN={v:'3.73',punkte:[
+const NEU_IN={v:'3.74',punkte:[
+  'Neuer Knopf „Ausschüttungen einlesen" unter Einstellungen → CSV-Import und im Prompt-Fenster – das Einlesen geht jetzt jederzeit, nicht nur im Januar.',
+  '— aus v3.73: —',
   'Ausschüttungsdaten einlesen: Beträge gelten als EUR (keine doppelte Dollar-Umrechnung mehr), zwei Zahlungen im selben Monat bleiben erhalten, alte Prognosen werden je ISIN ersetzt und Doppelungen über den Jahreswechsel übersprungen.',
   '— aus v3.72: —',
   'CSV-Import: gleiche Käufe am selben Tag gehen nicht mehr verloren, Rückbuchungen von Ausschüttungen werden verrechnet, und zwei Ausschüttungen am selben Tag überschreiben sich nicht mehr.',
